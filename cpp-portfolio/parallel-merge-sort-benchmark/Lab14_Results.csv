@@ -1,0 +1,7 @@
+Mode,Chunk Size,Hardware Threads,Serial Time,Parallel Time,Speedup,Sorted
+Fixed,25000,8,1.1062,0.3697,2.9924,Yes
+Fixed,50000,8,1.1019,0.3553,3.1014,Yes
+Fixed,100000,8,1.0828,0.3756,2.8829,Yes
+Fixed,250000,8,1.2812,0.4338,2.9537,Yes
+Fixed,500000,8,1.2901,0.3956,3.2615,Yes
+Hardware,2500000,8,1.0792,0.2840,3.8006,Yes
