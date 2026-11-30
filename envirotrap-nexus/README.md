@@ -4,178 +4,109 @@
 
 A waste intelligence platform built for the University of Illinois Urbana-Champaign (UIUC), developed by EnviroTrap as part of the IBM AI for Good Challenge.
 
-**Live site:** https://tjppppppppp.github.io/projects/envirotrap-nexus/
+---
+
+## 🏆 IBM AI for Good Challenge Submission
+
+> **📊 Official Presentation:** [https://canva.link/ss40dss05yba4jo](https://canva.link/ss40dss05yba4jo)
+>
+> **🌐 Live Product Demo:** [https://tjppppppppp.github.io/projects/envirotrap-nexus/](https://tjppppppppp.github.io/projects/envirotrap-nexus/)
+
+### Problem Statement
+
+Campus waste information at UIUC is fragmented across multiple systems — K2/LoadMan collection records, WTS weight tickets, GFL invoices, Rego waste audits, and driver route sheets. No single platform connects these sources, making it difficult to understand waste quantity, origin, composition, or opportunities for improvement.
+
+UIUC's LoadMan truck-weight system captured 79,533 pickup records since 2019, but only 9,989 (12.6%) can be attributed to a specific building. The RFID readers on both collection trucks peaked at 88.3% detection in April 2021, then failed completely by August 2022. Every pickup since has a weight but no building identity.
+
+### Solution
+
+**EnviroTrap Nexus** brings campus waste data sources together in one platform, clearly distinguishing what is known, estimated, and unknown. It serves two audiences:
+
+- **Students** — interactive campus map, educational waste storyboard, composition insights, and Ask Nexus
+- **F&S Operations** — collection log, buildings and routes, waste audits, operational analytics, and reports
+
+### Target Users
+
+| Audience | Use Case |
+|---|---|
+| Students | Understand where campus waste goes; explore collection records and sustainability insights |
+| F&S Personnel | Log collections, track routes and containers, manage waste audits, access analytics |
+| Researchers / Stakeholders | Analyze LoadMan records, review attribution model performance, query data |
+
+### Community Impact
+
+Connecting fragmented waste data enables UIUC to move from "we collected X tons" to "building Y generates Z lbs of landfill waste per week — here is the evidence." This supports targeted education, operational improvements, and verifiable sustainability outcomes for a campus community of 50,000+ people.
+
+### AI Capabilities
+
+| Capability | What It Does | Limitation |
+|---|---|---|
+| **Ask Nexus** | Natural language Q&A grounded in LoadMan statistics | Deterministic — not an LLM; answers only what the data supports |
+| **Attribution Engine** | RFID lookup (100% when present) + GPS nearest-centroid (84.8% top-1) | GPS accuracy from held-out test on historical data only |
+| **AI Scanner** | CLIP ViT-B/32 similarity scoring for photo-based material classification | Scores indicate visual similarity — not recyclability |
+| **RFID/GPS Engine** | Three-tier: RFID → GPS centroid → abstain | Will not assign attribution without sufficient evidence |
+
+### IBM Bob's Development Contributions
+
+EnviroTrap Nexus was built with IBM Bob as the primary development assistant across multiple phases:
+
+- **Phase 0:** Historical data labels, KPI gates, collection log data-quality safeguards
+- **Phase 1:** Collection log workflow, waste audit schema, building dashboard, KPI formula review
+- **Phase 2:** Navigation consolidation, primary nav and collapsible secondary groups
+- **Final Integration:** Workspace switcher (Student / F&S), NexusHome landing page, three-level analysis framework, Illini Union pilot proposal, Frida's PR merge (campus map + storyboard)
+
+### Current Limitations
+
+- Route-level collection weights cannot be reliably assigned to individual buildings without uniquely identified containers (e.g. dedicated compactor with confirmed RFID)
+- RFID detection has been 0% since August 2022; cause not established from data alone
+- Contamination and diversion rates cannot be calculated without verified stream weights
+- Driver route sheets, WTS weight tickets, and GFL financial data are not yet integrated
+- Demo audits are separate from operational records; contamination rates from demo data are not operational metrics
+
+### Proposed Illini Union Pilot *(Pending F&S Approval)*
+
+The Illini Union compactor may provide a uniquely identifiable waste source for a building-level analysis pilot — connecting a confirmed container ID, K2 collection weights, and a targeted Rego waste audit. No measurements or results have been fabricated. This represents a proposed pathway to building-level analysis pending F&S data access confirmation.
+
+### Workspace Switcher — Not Authentication
+
+The Student / F&S Operations toggle in the navigation sidebar is a **presentation-level distinction only**. It filters which nav items are shown by default. It is not authentication, access control, or a permissions system. All features remain accessible from both workspaces.
+
+---
+
+## Live Site
+
+**https://tjppppppppp.github.io/projects/envirotrap-nexus/**
 
 ---
 
 ## What It Is
 
-EnviroTrap Nexus is a research and operations platform that connects fragmented campus waste data into one place -- helping researchers, Facilities & Services (F&S) staff, and sustainability stakeholders understand where waste comes from, how it moves, and where the information gaps are.
-
-The platform is built around a real problem: UIUC's LoadMan truck-weight system has captured 79,533 pickup records since 2019, but only 9,989 of them (12.6%) can be attributed to a specific building. The rest are weights without an address. EnviroTrap Nexus helps close that gap -- and document exactly why it exists.
+EnviroTrap Nexus is a research and operations platform that connects fragmented campus waste data into one place — helping researchers, Facilities & Services (F&S) staff, and sustainability stakeholders understand where waste comes from, how it moves, and where the information gaps are.
 
 ---
 
-## The AI for Good Connection
+## Three Levels of Waste Analysis
 
-The IBM AI for Good Challenge asks: can AI be used to address real-world problems that matter?
+Nexus explicitly distinguishes:
 
-EnviroTrap Nexus answers that question with a concrete example: **campus waste attribution**.
+- **Building Level** — identifiable sources with supporting evidence (dedicated compactor, confirmed RFID, or verified audit). Weights attributed to a specific building.
+- **Route Level** — shared collection routes where individual building weights cannot be reliably separated without additional data.
+- **Campus Level** — aggregate generation, composition, and sustainability trends across all sites.
 
-### The Problem
-
-UIUC's truck-weight system lost its ability to identify which containers it was picking up. The RFID readers on both trucks peaked at 88.3% detection in April 2021, degraded over the following months, and reached 0% in August 2022 -- and have not recovered. Every pickup since then has a weight but no building.
-
-That means roughly 70,000 records have no way to answer: *whose waste is this?*
-
-### The AI Solution
-
-Nexus contains a **three-tier attribution engine** built from the 9,989 verified records:
-
-**Tier 1 -- RFID Lookup (100% accuracy)**  
-When an RFID tag is present, it is looked up against a 179-container mapping table derived from verified LoadMan records. All 179 RFIDs map exclusively to one building. No model needed -- this is a deterministic lookup.
-
-**Tier 2 -- GPS Nearest-Centroid Model (84.8% top-1 accuracy)**  
-When GPS coordinates are available but no RFID, the engine calculates the Haversine distance from the pickup location to 123 campus building centroids derived from real data. The closest centroid within 150m wins. Validated on a held-out 20% test set:
-- Top-1 accuracy: **84.8%**
-- Top-3 accuracy: **97.8%**
-- Coverage at 150m threshold: **91.6%**
-
-This means approximately 15,860 currently unattributed records with GPS coordinates could be attributed using this model.
-
-**Tier 3 -- Abstain**  
-When there is no RFID and no GPS, or the nearest centroid is more than 150m away, the engine abstains and says so explicitly. It does not guess.
-
-### Every Prediction Is Labeled
-
-Every piece of information in Nexus carries a provenance label:
-- **Verified** -- from the actual LoadMan dataset, confirmed through RFID
-- **AI-Inferred** -- from the GPS model, subject to review
-- **Simulated** -- demo data, clearly marked
-- **Unknown** -- genuinely missing, never fabricated
-
-The platform never presents a gap as zero. It never presents a simulation as an operational record.
+Route-level weights are never assigned to individual buildings without supporting evidence.
 
 ---
 
-## Features
+## Data Sources
 
-### 1. Overview
-
-The dashboard displays headline numbers drawn from the actual LoadMan analysis: 79,533 total records, 9,989 usable (12.6%), RFID peak of 88.3% in April 2021, and 0% from August 2022 onward. Each metric links to the module where it can be explored further.
-
-An AI Insights strip surfaces the three most important validated research findings, with links to full details.
-
-A validity funnel chart shows how records fall through each data-quality gate: total records to Load Pickup events, to records with valid dates, to records with RFID, to records with site attribution, to fully usable records.
-
-### 2. Attribution Engine
-
-The live attribution engine demo. Enter GPS coordinates and optionally an RFID tag to get a building prediction in real time. The engine:
-
-- Shows which tier resolved the prediction (RFID vs GPS vs abstain)
-- Displays the top-3 building candidates with distances in meters
-- Shows a confidence score and label (Verified, High, Medium, Low, Abstain)
-- Displays the evidence string explaining exactly why that building was chosen
-- Shows the GPS spread of the winning site (how spread out its pickup locations are)
-
-Below the demo, the module explains the full three-tier architecture, model validation results, and what happens to records that cannot be attributed.
-
-A batch demo runs the GPS model on 20 simulated unattributed records (with realistic noise around real campus locations) and shows the predictions in a table with their confidence levels.
-
-### 3. Data Pipeline
-
-A deep dive into the LoadMan dataset's structure and health.
-
-The validity funnel shows all eight gates with counts and percentages. Each gate has an annotation explaining what it filters and why.
-
-A monthly RFID trend chart plots RFID detection rate from December 2019 through July 2025, showing the ramp-up period, the April 2021 peak, the degradation, and the cliff to zero in August 2022.
-
-A field inventory panel shows the 8 key fields in the dataset with their population rates: pickup time (100%), truck name (100%), service type (93.8%), NVW (93.3%), GPS (40.1%), site name (28.0%), RFID (20.4%), capacity/volume/density (0% -- fields present but unconfigured).
-
-### 4. Ask Nexus
-
-A deterministic question-answering interface grounded in the real LoadMan statistics. This is not a language model and makes no external API calls.
-
-Ask questions like:
-- "Which buildings have the most verified pickup records?"
-- "What happened to the RFID system?"
-- "What is the attribution rate and why?"
-- "How accurate is the GPS attribution model?"
-- "What data gaps prevent a diversion rate calculation?"
-- "What are the 2001 timestamp records?"
-
-Every answer includes:
-- The answer text with specific numbers
-- A note explaining data limitations
-- How many records were used to compute the answer
-- Out of how many total records
-
-Suggested questions are shown below the input so users can explore immediately without knowing what to ask.
-
-### 5. Collection Log
-
-A driver-facing interface for logging waste pickups manually. Fields include route, building, container type, waste stream, pickup time, weight, operational notes, and a flag for unusual conditions.
-
-Smart suggestions based on verified LoadMan route patterns help drivers fill in fields faster. Duplicate detection warns if a pickup looks like it may already have been logged. Weight anomaly detection flags entries that are unusually high or low for the selected service type.
-
-### 6. Waste Audits
-
-A research module for planning and documenting physical waste composition audits. Each audit record includes:
-- Building and collection location
-- Assigned researchers
-- Audit date and status (Planned, In Progress, Under Review, Completed)
-- Sample weight
-- Material breakdown by category (paper, cardboard, plastics, metals, glass, food waste, paper towels, other)
-- Contamination notes
-- Research notes
-
-Audits can be created, edited, filtered by status, and exported. The module includes four pre-loaded demo audits covering buildings such as Orchard Downs Apartments, Vet Med Basic Sciences, Memorial Stadium, and others.
-
-### 7. Research Insights
-
-Pattern analysis derived from the actual LoadMan dataset. Six pre-loaded insights are grounded in real data:
-
-1. **RFID system failure after Oct 2021** -- Validated, High confidence. The primary attribution loss event. Recommendation: physical inspection of RFID readers on both trucks.
-2. **28,337 epoch-default timestamps** -- Validated, High confidence. Device clock failures excluded 28,337 records from date analysis.
-3. **GPS model achieves 84.8% top-1 accuracy** -- Validated, High confidence. Approximately 15,860 records could be attributed using the model.
-4. **Orchard Downs accounts for 17.1% of verified pickups** -- Validated, High confidence. Requires cross-reference with operational records.
-5. **NVW field definition unconfirmed** -- Under Investigation, High confidence. Cannot be used for net weight calculations until the LoadMan operator confirms its definition.
-6. **Nearby site centroids create GPS disambiguation challenges** -- Under Investigation, Medium confidence. Buildings within 19-24m of each other may be confused by the GPS model.
-
-Each insight can be expanded to show its full summary, evidence base, and recommendation. Status can be updated (Under Investigation, Validated, Recommended for Action, Rejected) to track research progress.
-
-### 8. Interventions
-
-A tracker that connects research findings to proposed operational actions. Each intervention is linked to a specific insight and includes:
-
-- Observation
-- Proposed action
-- Responsible party
-- Status (Proposed, In Progress, Recommended for Action, Completed)
-- Proposed date
-- Baseline measurement
-- Follow-up plan
-- Outcome (filled in after action)
-
-Three pre-loaded interventions cover the RFID system investigation, container-to-building mapping verification, and NVW field definition confirmation.
-
-### 9. Reports
-
-A summary panel showing overall research activity: records analyzed, buildings mapped, audits completed, insights generated. Includes a quick-view of validated findings and a prompt to export.
-
-### 10. Settings
-
-Configuration panel for data sources, model thresholds, demo mode toggle, and application preferences.
-
----
-
-## Data Transparency
-
-All statistics in this application come from one source: `UIUC_LoadMan_Consolidated_Dataset.xlsx`, a 15.5 MB export containing 79,533 rows and 53 columns, provided by Betsy Ruckman, Zero Waste Coordinator, UIUC Facilities & Services.
-
-The 79,533-record analysis is not "loaded into" the application. The application embeds the **summary statistics derived from that analysis** -- counts, rates, centroids, and RFID mappings. The raw records are not embedded and are not publicly accessible.
-
-Demo data is generated synthetically using real building names and realistic GPS noise. It is always labeled: **DEMO DATA -- NOT ACTUAL UIUC OPERATIONAL RECORDS**.
+| Source | Status | Description |
+|---|---|---|
+| K2 / LoadMan | ✓ Available | 79,533 historical records; 9,989 fully usable with RFID attribution |
+| Waste Audits (Rego) | ✓ Available | Manual composition audits; demo records included |
+| Computer Vision | ✓ Available | AI Scanner CLIP similarity scoring |
+| Driver Route Sheets | ⬦ Planned | Building/route/container assignments |
+| WTS Weight Tickets | ⬦ Planned | Vehicle, material, location, weight |
+| GFL Invoices & Rebates | ⬦ Planned | Financial records |
 
 ---
 
@@ -184,95 +115,69 @@ Demo data is generated synthetically using real building names and realistic GPS
 EnviroTrap Nexus is a fully static single-page application. No server, no database, no API keys.
 
 ```
-index.html          Single deployable file (175 KB)
-app.jsx             JSX source (1,635 lines)
-compiled.js         Babel-compiled output (5,278 lines)
+index.html          Single deployable file — full app inline
+app.jsx             JSX source
+compiled.js         Pre-compiled JS (synced with index.html inline script)
+campus-storyboard.js  Six-scene educational waste storyboard (Frida Viquez)
+nexus-refresh.css   UIUC navy/orange design refresh (Frida Viquez)
 model_data.json     Attribution model: 179 RFIDs, 123 GPS centroids, monthly trend
 lib/
   react.js          React 18 UMD
   react-dom.js      ReactDOM 18 UMD
-  prop-types.js     PropTypes
   recharts.js       Recharts 2.12 UMD
-  tailwind.js       Tailwind CSS CDN
 ```
-
-### Why Static?
-
-A university demonstration prototype needs to be:
-- Sharable via a single link
-- Runnable without credentials
-- Deployable without infrastructure
-- Demonstrable to stakeholders without IT involvement
-
-A static site on GitHub Pages satisfies all of these. The attribution engine and all AI logic run entirely in the browser.
 
 ### How to Run Locally
 
 ```bash
-git clone https://github.com/tjppppppppp/envirotrap-nexus
-cd envirotrap-nexus
+git clone https://github.com/tjppppppppp/projects
+cd projects/envirotrap-nexus
 open index.html
 ```
 
 No install required.
 
-### How to Rebuild After Editing app.jsx
-
-Requires Node.js:
-
-```bash
-node -e "
-const babel = require('./lib/babel.js');
-const fs = require('fs');
-const result = babel.transform(fs.readFileSync('app.jsx','utf8'), {
-  presets: [['react', {runtime:'classic'}]],
-  sourceType: 'script'
-});
-fs.writeFileSync('compiled.js', result.code);
-console.log('Compiled:', result.code.split('\\n').length, 'lines');
-"
-```
-
-Then reassemble `index.html` by replacing the contents of the `<script>` block at the bottom of the file with the new `compiled.js` output.
-
 ---
 
-## What This Is Not
+## Data Transparency
 
-- Not an officially deployed UIUC system
-- Not integrated with live LoadMan truck hardware
-- Not connected to RFID readers or any university IT infrastructure
-- Not presenting the 79,533-record dataset as if it is loaded or browsable in the app
-- Not fabricating attribution predictions -- the engine abstains when confidence is insufficient
-- Not using an LLM -- Ask Nexus is deterministic, grounded in fixed statistics
+All statistics come from `UIUC_LoadMan_Consolidated_Dataset.xlsx` — a 79,533-row export provided by Betsy Ruckman, Zero Waste Coordinator, UIUC Facilities & Services. The raw dataset is not included in this repository. The application embeds only derived summary statistics (counts, rates, centroids, RFID mappings).
+
+Demo data is always labeled: **DEMO DATA — NOT ACTUAL UIUC OPERATIONAL RECORDS**.
 
 ---
 
 ## Project Status
 
 | Version | What Was Built |
-|---------|----------------|
-| v0.1.0  | Full 10-module SPA, demo data, initial deployment |
-| v0.2.0  | Ask Nexus (deterministic), smart Collection Log, Overview improvements |
-| v0.3.0  | Real attribution engine, verified LoadMan statistics, GPS model, model_data.json |
-
-**Next priorities:**
-- Apply GPS model to the 15,860 GPS-equipped unattributed records (requires authorized data access)
-- Schedule RFID system ride-along (physical investigation)
-- Confirm NVW field definition with LoadMan operator
-- Expand Waste Audit records with actual composition data
+|---|---|
+| v0.1.0 | Full SPA, demo data, initial deployment |
+| v0.2.0 | Ask Nexus, smart Collection Log, Overview improvements |
+| v0.3.0 | Real attribution engine, verified LoadMan statistics, GPS model |
+| Final | Workspace switcher, NexusHome, Illini Union pilot, Frida's campus map + storyboard, UIUC branding |
 
 ---
 
-## People
+## Team
 
-**EnviroTrap** -- Student-led research initiative, University of Illinois Urbana-Champaign
+**EnviroTrap** — Student-led research initiative, University of Illinois Urbana-Champaign
 
-Data source: UIUC Facilities & Services, LoadMan truck-weight system  
-Stakeholder contact: Betsy Ruckman, Zero Waste Coordinator, F&S
+- Frida Viquez — campus map, educational storyboard, UIUC design refresh
+- Data source: UIUC Facilities & Services, LoadMan truck-weight system
+- Stakeholder: Betsy Ruckman, Zero Waste Coordinator, F&S
+
+---
+
+## What This Is Not
+
+- Not an officially deployed UIUC system
+- Not integrated with live LoadMan hardware or university IT infrastructure
+- Not an authentication or access-control system
+- Not fabricating attribution predictions — the engine abstains when evidence is insufficient
+- Not using an LLM — Ask Nexus is deterministic, grounded in fixed statistics
 
 ---
 
 ## License
 
-This repository is a research prototype. The LoadMan data it was built from is property of UIUC Facilities & Services and is not included in this repository.
+Research prototype. The LoadMan dataset is property of UIUC Facilities & Services and is not included in this repository.
