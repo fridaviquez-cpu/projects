@@ -10,8 +10,8 @@ const { BarChart, Bar, PieChart, Pie, Cell, AreaChart, Area,
 
 // ─── PALETTE ──────────────────────────────────────────────────────────────────
 const PAL = {
-  navy: '#1e3a5f', navyMid: '#2d5a8e', navyLight: '#3b6fae',
-  cream: '#f8f5ee', creamDark: '#f0e8d5', border: '#e4d5b5',
+  navy: '#13294b', navyMid: '#2d5a8e', navyLight: '#3b6fae',
+  cream: '#f2f5f8', creamDark: '#e8eef4', border: '#dce5ed',
   teal: '#2d6a4f', tealLight: '#66b089',
   amber: '#e9a825', amberDark: '#a87214', amberBg: '#fef9ec',
   red: '#dc2626', redLight: '#fee2e2', purple: '#7c3aed',
@@ -222,8 +222,7 @@ const USING_REAL_ROUTES = REAL_ROUTES.length > 0;
 // ─── SHARED COMPONENTS ────────────────────────────────────────────────────────
 function DemoBanner() {
   return (
-    <div style={{ background:'repeating-linear-gradient(45deg,#e9a825,#e9a825 10px,#f5b820 10px,#f5b820 20px)',
-      padding:'6px 0', textAlign:'center', fontSize:11, fontWeight:700, color:'#78350f', letterSpacing:'.08em', textTransform:'uppercase' }}>
+    <div className="demo-banner">
       DEMO DATA - NOT ACTUAL UIUC OPERATIONAL RECORDS &nbsp;|&nbsp; Attribution model trained on real LoadMan data
     </div>
   );
@@ -234,7 +233,7 @@ function SH({ title, sub, action }) {
   return (
     <div style={{ marginBottom:20 }}>
       <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexWrap:'wrap', gap:8 }}>
-        <h2 style={{ margin:0, fontSize:20, fontWeight:700, color:PAL.navy, borderBottom:`2px solid ${PAL.border}`, paddingBottom:10, flex:1 }}>{title}</h2>
+        <h2 className="section-title" style={{ margin:0, fontSize:20, fontWeight:700, color:PAL.navy, borderBottom:`2px solid ${PAL.border}`, paddingBottom:10, flex:1 }}>{title}</h2>
         {action}
       </div>
       {sub && <p style={{ margin:'4px 0 0', fontSize:13, color:PAL.muted }}>{sub}</p>}
@@ -409,13 +408,13 @@ function ScannerObservationsPanel({ building, compact }) {
   if (compact) {
     // Compact mode: single-line summary for Overview and Insights
     if (obs.length === 0) return (
-      <div style={{ padding:'8px 12px', background:'#f7f8fa', borderRadius:6, fontSize:12, color:PAL.muted, border:'1px solid #e4d5b5' }}>
+      <div style={{ padding:'8px 12px', background:'#f7f8fa', borderRadius:6, fontSize:12, color:PAL.muted, border:'1px solid #dce5ed' }}>
         <span className="badge badge-purple" style={{ marginRight:8 }}>Scanner</span>
         No verified observations yet. Use the AI Scanner to add the first record.
       </div>
     );
     return (
-      <div style={{ padding:'10px 14px', background:'#f7f8fa', borderRadius:6, border:'1px solid #e4d5b5' }}>
+      <div style={{ padding:'10px 14px', background:'#f7f8fa', borderRadius:6, border:'1px solid #dce5ed' }}>
         <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:matList.length?8:0 }}>
           <span className="badge badge-purple">Scanner</span>
           <span style={{ fontSize:13, fontWeight:600, color:PAL.navy }}>{obs.length} verified observation{obs.length!==1?'s':''}</span>
@@ -457,7 +456,7 @@ function ScannerObservationsPanel({ building, compact }) {
         </a>
       </div>
       <div style={{ padding:'5px 10px', background:'#fef9ec', border:'1px solid #e9a825', borderRadius:5, fontSize:11, color:'#92400e', marginBottom:10 }}>
-        ⚠ SQLite storage on Hugging Face free tier is <strong>temporary</strong> — observations are lost when the Space restarts.
+        SQLite storage on Hugging Face free tier is <strong>temporary</strong> — observations are lost when the Space restarts.
         Export a CSV backup before closing a session and re-import it afterwards to preserve your records.
       </div>
       {obs.length === 0 ? (
@@ -468,14 +467,14 @@ function ScannerObservationsPanel({ building, compact }) {
         <>
           {/* Material distribution bars */}
           {matList.length > 0 && (
-            <div style={{ marginBottom:14, padding:'10px 14px', background:'#f7f8fa', borderRadius:6, border:'1px solid #e4d5b5' }}>
+            <div style={{ marginBottom:14, padding:'10px 14px', background:'#f7f8fa', borderRadius:6, border:'1px solid #dce5ed' }}>
               <div style={{ fontSize:11, fontWeight:700, color:PAL.muted, marginBottom:8, textTransform:'uppercase', letterSpacing:'.05em' }}>
                 Material distribution ({filtered.length} observation{filtered.length!==1?'s':''})
               </div>
               {matList.map(([mat,cnt],i) => (
                 <div key={mat} style={{ display:'flex', alignItems:'center', gap:8, marginBottom:5 }}>
                   <div style={{ width:120, fontSize:12, color:PAL.text }}>{mat}</div>
-                  <div style={{ flex:1, background:'#e4d5b5', borderRadius:4, height:8 }}>
+                  <div style={{ flex:1, background:'#dce5ed', borderRadius:4, height:8 }}>
                     <div style={{ width:(cnt/filtered.length*100)+'%', height:'100%', background:MC_SCAN[i%MC_SCAN.length], borderRadius:4 }} />
                   </div>
                   <div style={{ width:28, fontSize:11, color:PAL.muted, textAlign:'right' }}>{cnt}</div>
@@ -1304,7 +1303,7 @@ function CollectionLog() {
   }
 
   return (
-    <div style={{ padding:16, maxWidth:580, margin:'0 auto' }}>
+    <div className="workflow-page">
       <SH title="Collection Log" sub="Driver interface — demo routes shown below are synthetic examples, not actual F&S route assignments." />
 
       {ok && <div style={{ background:'#cce5d8', border:'1px solid #66b089', color:'#1a3d30', padding:14, borderRadius:8, textAlign:'center', fontWeight:600, marginBottom:14 }}>Pickup logged successfully</div>}
@@ -1328,8 +1327,10 @@ function CollectionLog() {
         </div>
       )}
 
-      <div className="card" style={{ padding:16 }}>
-        <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+      <div className="card workflow-card">
+        <section className="pickup-section">
+          <h3>Route &amp; location</h3>
+          <div className="pickup-grid">
           <div>
             <label style={{ fontSize:13, fontWeight:600, color:PAL.navy, display:'block', marginBottom:4 }}>Route <span style={{ color:PAL.red }}>*</span></label>
             <select value={form.route_id} onChange={e=>up('route_id',e.target.value)} style={{ border:`1px solid ${errors.route_id?PAL.red:PAL.border}` }}>
@@ -1338,7 +1339,7 @@ function CollectionLog() {
             </select>
             {errors.route_id && <div style={{ color:PAL.red, fontSize:12, marginTop:3 }}>{errors.route_id}</div>}
             {selectedRoute && <div style={{ fontSize:12, color:PAL.muted, marginTop:3 }}>Typical time: {selectedRoute.startHour}:00-{selectedRoute.endHour}:00. Buildings on this route pre-loaded below.</div>}
-            {!USING_REAL_ROUTES && <div style={{ fontSize:11, color:PAL.amberDark, marginTop:3 }}>⚠ Demo route — not an actual F&S assignment.</div>}
+            {!USING_REAL_ROUTES && <div style={{ fontSize:11, color:PAL.amberDark, marginTop:3 }}>Demo route — not an actual F&S assignment.</div>}
           </div>
           <div>
             <label style={{ fontSize:13, fontWeight:600, color:PAL.navy, display:'block', marginBottom:4 }}>Truck ID</label>
@@ -1362,7 +1363,11 @@ function CollectionLog() {
               {availableContainers.map(c=>(<option key={c} value={c}>{c}</option>))}
             </select>
           </div>
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10 }}>
+          </div>
+        </section>
+        <section className="pickup-section">
+          <h3>Pickup details</h3>
+          <div className="pickup-grid pickup-metrics">
             <div>
               <label style={{ fontSize:13, fontWeight:600, color:PAL.navy, display:'block', marginBottom:4 }}>Time <span style={{ color:PAL.red }}>*</span></label>
               <input type="time" value={form.time} onChange={e=>up('time',e.target.value)} style={{ width:'auto' }} />
@@ -1388,6 +1393,9 @@ function CollectionLog() {
             </div>
             {errors.stream&&<div style={{ color:PAL.red, fontSize:12, marginTop:3 }}>{errors.stream}</div>}
           </div>
+        </section>
+        <section className="pickup-section">
+          <h3>Notes &amp; flags</h3>
           <div>
             <label style={{ fontSize:13, fontWeight:600, color:PAL.navy, display:'block', marginBottom:6 }}>Flags</label>
             <div style={{ display:'flex', flexWrap:'wrap', gap:7 }}>
@@ -1400,10 +1408,10 @@ function CollectionLog() {
             <label style={{ fontSize:13, fontWeight:600, color:PAL.navy, display:'block', marginBottom:4 }}>Notes</label>
             <textarea value={form.notes} onChange={e=>up('notes',e.target.value)} rows={2} placeholder="Operational observations..." style={{ resize:'vertical', fontFamily:'inherit' }} />
           </div>
-          <div style={{ display:'flex', gap:10 }}>
+        </section>
+        <div className="pickup-actions">
             <button className="btn btn-primary" onClick={sub} style={{ flex:1, padding:'11px', fontSize:15, fontWeight:700 }}>Log Pickup</button>
             <button className="btn btn-secondary" onClick={()=>{ setForm({ route_id:'', building_id:'', container:'', time:new Date().toTimeString().slice(0,5), gross:'', tare:'', stream:'', notes:'', flags:[] }); setErrors({}); }}>Clear</button>
-          </div>
         </div>
       </div>
 
@@ -1421,7 +1429,7 @@ function CollectionLog() {
             </div>
           </div>
           <div style={{ fontSize:11, color:PAL.amberDark, marginBottom:8, padding:'6px 10px', background:'#fffbeb', borderRadius:5, border:`1px solid ${PAL.amber}` }}>
-            ⚠ Device-local prototype storage only. Entries are saved in this browser only — not shared with other devices, users, or university systems. Export CSV regularly to preserve records.
+            Device-local prototype storage only. Entries are saved in this browser only — not shared with other devices, users, or university systems. Export CSV regularly to preserve records.
           </div>
           {logs.map(l=>(
             <div key={l.id} className="card" style={{ padding:12, marginBottom:8 }}>
@@ -2057,7 +2065,7 @@ function AIScannerModule() {
         <div style={{ width:135, fontSize:12, color:isTop?PAL.navy:PAL.text, fontWeight:isTop?700:400, flexShrink:0 }}>
           {isTop ? '* ' : ''}{result.material}
         </div>
-        <div style={{ flex:1, background:'#e4d5b5', borderRadius:4, height:10, overflow:'hidden' }}>
+        <div style={{ flex:1, background:'#dce5ed', borderRadius:4, height:10, overflow:'hidden' }}>
           <div style={{ width:(fill*100)+'%', height:'100%', background:isTop?PAL.navyLight:'#80a2ce', borderRadius:4, transition:'width .4s' }} />
         </div>
         <div style={{ width:52, fontSize:11, color:PAL.muted, textAlign:'right', flexShrink:0, fontFamily:'monospace' }}>
@@ -2068,18 +2076,17 @@ function AIScannerModule() {
   }
 
   if (apiStatus === 'offline') return (
-    <div style={{ padding:24 }}>
+    <div className="workflow-page">
       <SH title="AI Waste Scanner" sub="CLIP ViT-B/32 zero-shot waste material classifier" />
-      <div style={{ background:'#f0f4fa', border:'1px solid #abc1df', borderRadius:8, padding:24, maxWidth:560 }}>
+      <div className="card workflow-card scanner-offline">
         <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:12 }}>
-          <span style={{ fontSize:22 }}>📷</span>
-          <div style={{ fontWeight:700, color:PAL.navy, fontSize:15 }}>AI Scanner - Coming Soon</div>
+          <NexusIcon name="scanner" />
+          <div style={{ fontWeight:700, color:PAL.navy, fontSize:15 }}>Scanner service unavailable</div>
         </div>
         <p style={{ margin:'0 0 12px', fontSize:14, color:PAL.text, lineHeight:1.6 }}>
-          The EnviroTrap AI Scanner is currently available in our local demonstration environment.
-          Public access to AI-powered waste classification is coming soon.
+          Photo classification requires a connection to the scanner service.
         </p>
-        <div style={{ background:'white', border:'1px solid #e4d5b5', borderRadius:6, padding:'10px 14px' }}>
+        <div style={{ background:'white', border:'1px solid #dce5ed', borderRadius:6, padding:'10px 14px' }}>
           <div style={{ fontSize:12, fontWeight:600, color:PAL.muted, marginBottom:6, textTransform:'uppercase', letterSpacing:'0.05em' }}>What the Scanner does</div>
           <ul style={{ margin:0, paddingLeft:'1.2rem', fontSize:13, color:PAL.text, lineHeight:1.7 }}>
             <li>Analyses waste photos using CLIP ViT-B/32 (OpenAI)</li>
@@ -2096,14 +2103,14 @@ function AIScannerModule() {
   );
 
   if (apiStatus === 'checking') return (
-    <div style={{ padding:24 }}>
+    <div className="workflow-page">
       <SH title="AI Waste Scanner" sub="CLIP ViT-B/32 zero-shot waste material classifier" />
       <div style={{ color:PAL.muted, fontSize:13 }}>Connecting to AI service...</div>
     </div>
   );
 
   return (
-    <div style={{ padding:24 }}>
+    <div className="workflow-page">
       <SH title="AI Waste Scanner" sub="CLIP ViT-B/32 zero-shot classifier. Similarity scores are cosine similarities - NOT probabilities or recyclability assessments." />
       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:16 }}>
         <span style={{ display:'inline-block', width:8, height:8, borderRadius:'50%', background:'#22c55e' }} />
@@ -2112,11 +2119,11 @@ function AIScannerModule() {
         <span className="badge badge-amber">AI-Inferred scores</span>
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16, marginBottom:16 }}>
+      <div className="scanner-grid">
 
         {/* Upload card */}
-        <div className="card" style={{ padding:16 }}>
-          <div style={{ fontWeight:700, fontSize:14, color:PAL.navy, marginBottom:12 }}>Step 1 - Select building and upload photo</div>
+        <div className="card workflow-card">
+          <h3>Upload a waste photo</h3>
 
           <div style={{ marginBottom:12 }}>
             <label style={{ fontSize:12, fontWeight:600, color:PAL.muted, display:'block', marginBottom:4 }}>BUILDING</label>
@@ -2131,13 +2138,13 @@ function AIScannerModule() {
 
           <div style={{ marginBottom:12 }}>
             <label style={{ fontSize:12, fontWeight:600, color:PAL.muted, display:'block', marginBottom:4 }}>PHOTO (JPG or PNG)</label>
-            <input ref={fileInputRef} type="file" accept="image/jpeg,image/jpg,image/png"
-              onChange={handleFile} style={{ padding:'6px 8px', fontSize:13 }} />
+            <input ref={fileInputRef} className="scanner-file" type="file" accept="image/jpeg,image/jpg,image/png"
+              onChange={handleFile} />
           </div>
 
           {preview && (
             <div style={{ marginBottom:12 }}>
-              <img src={preview} alt="preview" style={{ maxWidth:'100%', maxHeight:160, borderRadius:6, border:'1px solid #e4d5b5', display:'block' }} />
+              <img src={preview} alt="Waste photo preview" className="scanner-preview" />
               <div style={{ fontSize:11, color:PAL.muted, marginTop:4 }}>{file && file.name} ({file ? (file.size/1024).toFixed(1) : ''}KB)</div>
             </div>
           )}
@@ -2156,8 +2163,8 @@ function AIScannerModule() {
         </div>
 
         {/* Results card */}
-        <div className="card" style={{ padding:16 }}>
-          <div style={{ fontWeight:700, fontSize:14, color:PAL.navy, marginBottom:12 }}>Step 2 - Review scores, verify, and save</div>
+        <div className="card workflow-card">
+          <h3>Review and verify results</h3>
 
           {!classifyResults && !classifying && (
             <div style={{ fontSize:13, color:PAL.muted, padding:'20px 0', textAlign:'center' }}>
@@ -2302,7 +2309,7 @@ function AIScannerModule() {
         )}
 
         <div style={{ marginTop:10, padding:'6px 10px', background:PAL.amberBg, borderRadius:5, fontSize:11, color:'#92400e' }}>
-          ⚠ <strong>Temporary storage:</strong> SQLite on Hugging Face free tier is reset on each Space restart.
+          <strong>Temporary storage:</strong> SQLite on Hugging Face free tier is reset on each Space restart.
           Export a CSV backup to preserve your observations. Re-import it after a restart to restore records.
           Scores are CLIP ViT-B/32 cosine similarities — not recyclability probabilities.
         </div>
@@ -2312,9 +2319,9 @@ function AIScannerModule() {
 }
 
 // ─── BUILDING DASHBOARD ──────────────────────────────────────────────────────
-function BuildingDashboard() {
+function BuildingDashboard({ initialBuilding }) {
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(initialBuilding ?? null);
   const ALL_BUILDINGS = Object.entries(REAL_MODEL.site_centroids).map(([name]) => name);
   const topSiteMap = Object.fromEntries(REAL_MODEL.top_sites.map(s => [s.name, s.count]));
   const filtered = query.trim().length < 2
@@ -2387,10 +2394,15 @@ function BuildingDashboard() {
   return (
     <div style={{ padding:24 }}>
       <SH title="Buildings" sub="Search for a building to view available waste data. LoadMan attribution is historical and unverified." />
-      <div style={{ background:'#fffbeb', border:`1px solid ${PAL.amber}`, borderRadius:7, padding:'10px 14px', marginBottom:16, fontSize:12, color:PAL.text, lineHeight:1.6 }}>
+      <div style={{ background:'#fffbeb', border:`1px solid ${PAL.amber}`, borderRadius:7, padding:'10px 14px', marginBottom:10, fontSize:12, color:PAL.text, lineHeight:1.6 }}>
         <strong style={{ color:PAL.amberDark }}>Data provenance:</strong> Building names are real UIUC campus sites.
         Pickup counts are from RFID-matched LoadMan records — building attribution was inferred from container tags, not confirmed by F&S staff.
         Metrics shown only when source data exists. Rate KPIs require verified collection or audit records.
+      </div>
+      <div style={{ background:'#eff6ff', border:'1px solid #bfdbfe', borderRadius:7, padding:'8px 14px', marginBottom:16, fontSize:11, color:'#1e3a5f', lineHeight:1.6 }}>
+        <strong>Analysis level note:</strong> Most LoadMan pickups are route-level collections shared across multiple buildings.
+        Individual building weights can only be shown when a container is uniquely identified (e.g. dedicated compactor with confirmed RFID).
+        Pickup counts here reflect RFID-matched records — not verified per-building waste generation.
       </div>
       <input style={{ width:'100%', marginBottom:14, fontSize:14 }} placeholder="Search by building name…" value={query} onChange={e=>setQuery(e.target.value)} />
       <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))', gap:10 }}>
@@ -2414,65 +2426,413 @@ function BuildingDashboard() {
   );
 }
 
+// State boundaries are derived from US Atlas states-10m (U.S. Census Bureau).
+const ILLINOIS_BOUNDARY = [[[-91.4178,40.3783],[-91.3747,40.392],[-91.3819,40.435],[-91.3676,40.5123],[-91.407,40.5424],[-91.3604,40.6017],[-91.2491,40.6386],[-91.1845,40.6377],[-91.1199,40.673],[-91.1163,40.7254],[-91.0948,40.7675],[-91.0912,40.825],[-91.0553,40.8482],[-91.005,40.9049],[-90.9656,40.9212],[-90.944,41.0123],[-90.9476,41.0965],[-90.9943,41.1609],[-91.0409,41.1661],[-91.1127,41.2391],[-91.0732,41.3052],[-91.0661,41.3688],[-91.0445,41.416],[-90.9763,41.4341],[-90.9297,41.4212],[-90.8471,41.4556],[-90.7359,41.4504],[-90.6497,41.465],[-90.5923,41.5131],[-90.5564,41.5243],[-90.4631,41.5234],[-90.3985,41.5724],[-90.341,41.5904],[-90.3446,41.6471],[-90.3123,41.6978],[-90.3123,41.7425],[-90.28,41.7674],[-90.1795,41.8095],[-90.1831,41.8447],[-90.1544,41.9066],[-90.1652,41.9564],[-90.14,42.0088],[-90.1652,42.0406],[-90.1616,42.117],[-90.2082,42.1523],[-90.3769,42.215],[-90.4308,42.2785],[-90.42,42.3301],[-90.4774,42.3842],[-90.5564,42.416],[-90.5636,42.4383],[-90.6425,42.4684],[-90.6425,42.5088],[-90.481,42.5071],[-89.6662,42.5053],[-89.4832,42.501],[-88.7869,42.4916],[-88.6397,42.495],[-88.0941,42.4959],[-87.7998,42.4916],[-87.807,42.3851],[-87.8357,42.3017],[-87.7998,42.2081],[-87.7244,42.1076],[-87.6814,42.0758],[-87.6706,42.0294],[-87.6239,41.91],[-87.6096,41.8456],[-87.5593,41.7657],[-87.5306,41.7485],[-87.5234,41.7081],[-87.527,41.4899],[-87.527,40.4625],[-87.5306,40.2503],[-87.5306,39.9977],[-87.5342,39.6464],[-87.5306,39.3483],[-87.5773,39.3406],[-87.5988,39.3131],[-87.606,39.2615],[-87.5737,39.2186],[-87.6419,39.167],[-87.6311,39.1043],[-87.5737,39.0571],[-87.5773,38.9892],[-87.5127,38.9548],[-87.5521,38.8595],[-87.4983,38.7787],[-87.4947,38.7427],[-87.545,38.6774],[-87.5952,38.6671],[-87.6203,38.6396],[-87.6526,38.5683],[-87.6526,38.5116],[-87.7388,38.4755],[-87.7316,38.4428],[-87.7783,38.3707],[-87.807,38.363],[-87.8536,38.2753],[-87.8824,38.3037],[-87.9075,38.2685],[-87.9254,38.2985],[-87.9577,38.2401],[-87.99,38.2487],[-87.9757,38.198],[-87.9254,38.1465],[-88.0044,38.0838],[-87.9613,38.1001],[-87.9685,38.0674],[-88.0367,38.0511],[-88.008,38.0288],[-88.0116,37.9772],[-88.0654,37.9197],[-88.0116,37.8948],[-88.0977,37.9016],[-88.0403,37.8226],[-88.0834,37.8303],[-88.069,37.8011],[-88.0295,37.7994],[-88.0582,37.7427],[-88.1193,37.7126],[-88.1587,37.6645],[-88.1336,37.5743],[-88.0618,37.5159],[-88.0834,37.473],[-88.2556,37.4566],[-88.2987,37.4472],[-88.3633,37.4025],[-88.4136,37.4249],[-88.4782,37.3871],[-88.4854,37.3398],[-88.5177,37.284],[-88.5105,37.2625],[-88.4495,37.2067],[-88.4243,37.15],[-88.4602,37.0735],[-88.5141,37.0649],[-88.5607,37.0761],[-88.6289,37.1208],[-88.7546,37.1551],[-88.8048,37.1886],[-88.9161,37.2247],[-88.9843,37.229],[-89.0309,37.211],[-89.0776,37.1749],[-89.1099,37.119],[-89.1673,37.0744],[-89.1817,37.0271],[-89.1314,36.9824],[-89.1709,36.9704],[-89.1996,37.0159],[-89.2607,37.0641],[-89.3109,37.0537],[-89.2571,37.0151],[-89.293,36.9919],[-89.3791,37.04],[-89.3755,37.0855],[-89.415,37.125],[-89.4617,37.1998],[-89.4581,37.2402],[-89.5191,37.2857],[-89.4904,37.3338],[-89.4365,37.3441],[-89.4222,37.3974],[-89.5155,37.5357],[-89.5227,37.5786],[-89.476,37.5855],[-89.5155,37.6439],[-89.5155,37.6929],[-89.5837,37.7135],[-89.616,37.7496],[-89.6662,37.7522],[-89.6591,37.7865],[-89.7416,37.8467],[-89.7955,37.857],[-89.799,37.8819],[-89.8457,37.9059],[-89.8816,37.8793],[-89.9534,37.8836],[-89.9749,37.9265],[-89.9318,37.9472],[-89.9426,37.9704],[-90.0,37.9643],[-90.0611,38.0159],[-90.0898,38.0159],[-90.1293,38.0623],[-90.219,38.0941],[-90.2908,38.1705],[-90.3554,38.2135],[-90.3733,38.2736],[-90.3697,38.3406],[-90.3446,38.3853],[-90.2836,38.4437],[-90.2621,38.5287],[-90.1831,38.6112],[-90.1759,38.643],[-90.2118,38.722],[-90.1652,38.7727],[-90.1221,38.7976],[-90.1149,38.8492],[-90.2513,38.9196],[-90.3087,38.9239],[-90.4056,38.9626],[-90.4738,38.9591],[-90.5061,38.9024],[-90.5456,38.875],[-90.5851,38.8689],[-90.6641,38.9282],[-90.6748,38.9841],[-90.7143,39.0571],[-90.682,39.088],[-90.7107,39.155],[-90.7215,39.2323],[-90.7933,39.3096],[-91.005,39.4273],[-91.0625,39.4737],[-91.102,39.539],[-91.1486,39.5459],[-91.1845,39.6052],[-91.224,39.6172],[-91.2778,39.6661],[-91.3712,39.7323],[-91.3604,39.7847],[-91.3747,39.8087],[-91.4286,39.838],[-91.4465,39.8706],[-91.4178,39.9273],[-91.4429,39.9514],[-91.4932,40.0364],[-91.5147,40.1781],[-91.5075,40.2391],[-91.4465,40.3628],[-91.4178,40.3783]]];
+const CAMPUS_CENTER = { lat:40.105, lon:88.228 };
+const CAMPUS_SITES = Object.keys(REAL_MODEL.site_centroids).sort((a,b) => a.localeCompare(b));
+const MAP_SCALES = [66, 7200, 21000];
+
+const ICON_PATHS = {
+  home:'M3 12l9-9 9 9 M5 10v10h5v-5h4v5h5V10',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
+  collection:'M3 5h12v12H3z M15 9h4l2 4v4h-6 M7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  scanner:'M4 7h4l2-3h4l2 3h4v13H4z M16 13a4 4 0 1 0-8 0 4 4 0 0 0 8 0z',
+  buildings:'M3 21h18 M5 21V6h8v15 M13 21V3h6v18 M8 9h2 M8 13h2 M8 17h2 M16 7h1 M16 11h1 M16 15h1',
+  audits:'M8 5H5v16h14V5h-3 M8 3h8v5H8z M8 12h8 M8 16h8',
+  overview:'M4 4v16h16 M8 16v-4 M12 16V7 M16 16v-7 M20 16V5',
+  insights:'M3 17l6-6 4 4 7-9 M15 6h5v5',
+  nexus:'M3 4h18v12H8l-5 4z M7 9h10 M7 12h7',
+  pipeline:'M4 3h6v5H4z M14 16h6v5h-6z M7 8v5h10v3',
+  attribution:'M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0z M14 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0z',
+  reports:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6',
+  settings:'M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4',
+  interventions:'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0z',
+  arrow:'M4 12h15m-6-6 6 6-6 6',
+};
+
+function NexusIcon({ name }) {
+  return <svg className="nexus-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICON_PATHS[name]} /></svg>;
+}
+
+// ─── NEXUS HOME ───────────────────────────────────────────────────────────────
+// Landing page: problem, solution, AI capabilities, community benefit,
+// analysis levels, Illini Union pilot, data sources
+function NexusHome({ setActive, setWorkspace }) {
+  return (
+    <div style={{ padding:'28px 24px', maxWidth:900, margin:'0 auto' }}>
+
+      {/* Hero */}
+      <div style={{ background:'linear-gradient(115deg,#13294b,#234976)', borderRadius:18, padding:'30px 32px', marginBottom:24, color:'white', position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'absolute', width:280, height:280, border:'1px solid rgba(255,255,255,.12)', borderRadius:'50%', right:-60, top:-120, pointerEvents:'none' }} />
+        <div style={{ fontSize:11, fontWeight:800, letterSpacing:'.13em', color:'#ff9f4a', marginBottom:10, textTransform:'uppercase' }}>IBM AI for Good Challenge · UIUC</div>
+        <h1 style={{ margin:'0 0 10px', fontSize:'clamp(24px,3.5vw,38px)', fontWeight:850, letterSpacing:'-.04em', lineHeight:1.1 }}>EnviroTrap Nexus</h1>
+        <p style={{ margin:'0 0 20px', fontSize:15, lineHeight:1.75, color:'#b8d0ea', maxWidth:580 }}>
+          A campus waste intelligence platform for the University of Illinois at Urbana–Champaign — connecting collection records, waste audits, and AI-assisted analysis to help students and F&S personnel understand and improve campus waste outcomes.
+        </p>
+        <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+          <button className="btn" style={{ background:'#ff5f05', color:'white', border:'none' }} onClick={()=>{ setWorkspace('student'); setActive('map'); }}>🎓 Student Experience →</button>
+          <button className="btn btn-secondary" style={{ background:'rgba(255,255,255,.1)', border:'1px solid rgba(255,255,255,.25)', color:'white' }} onClick={()=>{ setWorkspace('fs'); setActive('collection'); }}>⚙️ F&S Operations →</button>
+        </div>
+      </div>
+
+      {/* Problem / Solution */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:14, marginBottom:20 }}>
+        <div className="card" style={{ padding:18, borderLeft:'4px solid #dc2626' }}>
+          <div style={{ fontSize:11, fontWeight:800, letterSpacing:'.1em', color:'#dc2626', marginBottom:8, textTransform:'uppercase' }}>The Problem</div>
+          <p style={{ margin:0, fontSize:13, lineHeight:1.75, color:PAL.text }}>
+            Campus waste information is fragmented across multiple systems. It is difficult to understand waste quantity, origin, composition, and opportunities for improvement — making data-driven sustainability action hard to coordinate.
+          </p>
+        </div>
+        <div className="card" style={{ padding:18, borderLeft:'4px solid #2d6a4f' }}>
+          <div style={{ fontSize:11, fontWeight:800, letterSpacing:'.1em', color:'#2d6a4f', marginBottom:8, textTransform:'uppercase' }}>The Solution</div>
+          <p style={{ margin:0, fontSize:13, lineHeight:1.75, color:PAL.text }}>
+            Nexus brings these information sources together in one place, clearly distinguishing what is known, what is estimated, and what requires further investigation — enabling responsible analysis and targeted action.
+          </p>
+        </div>
+      </div>
+
+      {/* Analysis Levels — Betsy feedback */}
+      <div className="card" style={{ padding:18, marginBottom:20 }}>
+        <div style={{ fontSize:13, fontWeight:700, color:PAL.navy, marginBottom:4 }}>Three Levels of Waste Analysis</div>
+        <div style={{ fontSize:12, color:PAL.muted, marginBottom:14, lineHeight:1.6 }}>
+          Nexus distinguishes between analysis levels because weights recorded at the route level cannot be reliably assigned to individual buildings without additional evidence.
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))', gap:12 }}>
+          {[
+            { label:'Building Level', color:'#2d6a4f', bg:'#f0fdf4', desc:'Identifiable waste sources with supporting evidence — e.g. a dedicated compactor, confirmed container assignment, or verified audit. Weights can be attributed to a specific building.' },
+            { label:'Route Level', color:'#1e3a5f', bg:'#eff6ff', desc:'Shared collection routes where multiple buildings contribute to the same pickup. Individual building weights cannot be reliably separated without additional data.' },
+            { label:'Campus Level', color:'#7c3aed', bg:'#f5f3ff', desc:'Aggregate waste generation, composition, and sustainability trends across all campus sites. The broadest view — appropriate for high-level benchmarking and goal setting.' },
+          ].map(({ label, color, bg, desc }) => (
+            <div key={label} style={{ background:bg, borderRadius:10, padding:'14px 16px', border:`1px solid ${color}30` }}>
+              <div style={{ fontSize:12, fontWeight:800, color, marginBottom:6 }}>{label}</div>
+              <div style={{ fontSize:12, color:PAL.text, lineHeight:1.65 }}>{desc}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop:12, padding:'8px 12px', background:'#fffbeb', borderRadius:7, fontSize:11, color:'#92400e', borderLeft:'3px solid #e9a825' }}>
+          <strong>Important:</strong> Route-level weights are never assigned to individual buildings without supporting evidence. Where data is unavailable, Nexus explains why rather than generating unsupported estimates.
+        </div>
+      </div>
+
+      {/* Data Sources — available vs planned */}
+      <div className="card" style={{ padding:18, marginBottom:20 }}>
+        <div style={{ fontSize:13, fontWeight:700, color:PAL.navy, marginBottom:4 }}>Data Sources</div>
+        <div style={{ fontSize:12, color:PAL.muted, marginBottom:14 }}>Nexus integrates campus waste data from multiple systems. Not all integrations are complete.</div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))', gap:10 }}>
+          {[
+            { name:'K2 / LoadMan', status:'available', desc:'Collection quantity records. 79,533 historical records analyzed; 9,989 fully usable with RFID attribution.' },
+            { name:'Waste Audits (Rego)', status:'available', desc:'Material composition and contamination data from manual audits. Demo audits included; operational integration pending.' },
+            { name:'Driver Route Sheets', status:'planned', desc:'Building, route, dumpster, and container assignments. Would enable reliable route-level attribution.' },
+            { name:'WTS Weight Tickets', status:'planned', desc:'Vehicle, material, location, and weight records from the transfer station.' },
+            { name:'GFL Invoices & Rebates', status:'planned', desc:'Financial information: hauling costs, recycling rebates, and material recovery values.' },
+            { name:'Computer Vision', status:'available', desc:'AI Scanner provides supplemental material observations using CLIP similarity scoring. Not a recyclability determination.' },
+          ].map(({ name, status, desc }) => (
+            <div key={name} className="card" style={{ padding:'10px 14px', background: status==='available'?'#f0fdf4':'#fafafa' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:7, marginBottom:4 }}>
+                <span style={{ fontSize:10, fontWeight:800, padding:'2px 7px', borderRadius:999,
+                  background: status==='available'?'#cce5d8':'#e5e7eb',
+                  color: status==='available'?'#1a3d30':'#6b7280' }}>
+                  {status==='available'?'✓ Available':'⬦ Planned'}
+                </span>
+                <span style={{ fontSize:12, fontWeight:700, color:PAL.navy }}>{name}</span>
+              </div>
+              <div style={{ fontSize:11, color:PAL.muted, lineHeight:1.6 }}>{desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Illini Union Pilot */}
+      <div className="card" style={{ padding:18, marginBottom:20, borderLeft:'4px solid #ff5f05', background:'#fff8f5' }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
+          <span style={{ fontSize:10, fontWeight:800, background:'#ff5f05', color:'white', padding:'2px 8px', borderRadius:999, letterSpacing:'.06em' }}>PROPOSED PILOT</span>
+          <div style={{ fontSize:13, fontWeight:700, color:PAL.navy }}>Illini Union Compactor — Potential Initial Case Study</div>
+        </div>
+        <p style={{ margin:'0 0 10px', fontSize:13, lineHeight:1.75, color:PAL.text }}>
+          The Illini Union compactor may provide a uniquely identifiable waste source for a building-level analysis pilot.
+          Because the compactor serves a single, known location, collection weights could potentially be linked directly to the building — enabling a building-level analysis rather than a route-level average.
+        </p>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))', gap:10, marginBottom:12 }}>
+          {[
+            { step:'1', label:'Identifiable compactor', desc:'Illini Union compactor with known container ID or RFID.' },
+            { step:'2', label:'K2 collection weights', desc:'LoadMan records linked to the specific container.' },
+            { step:'3', label:'Rego composition audit', desc:'Targeted waste audit to determine material composition.' },
+            { step:'4', label:'Building-level insights', desc:'Combined data enables source-level waste characterization.' },
+          ].map(({ step, label, desc }) => (
+            <div key={step} style={{ background:'white', borderRadius:9, padding:'10px 12px', border:'1px solid #ffdac4' }}>
+              <div style={{ fontSize:11, fontWeight:800, color:'#ff5f05', marginBottom:4 }}>Step {step}: {label}</div>
+              <div style={{ fontSize:11, color:PAL.muted, lineHeight:1.6 }}>{desc}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ padding:'8px 12px', background:'#fffbeb', borderRadius:7, fontSize:11, color:'#92400e', borderLeft:'3px solid #e9a825' }}>
+          <strong>Status:</strong> Proposed pilot — pending F&S approval and confirmed data access. No measurements or results have been fabricated. This represents a potential pathway to building-level analysis.
+        </div>
+      </div>
+
+      {/* AI Capabilities */}
+      <div className="card" style={{ padding:18, marginBottom:20 }}>
+        <div style={{ fontSize:13, fontWeight:700, color:PAL.navy, marginBottom:4 }}>AI Capabilities</div>
+        <div style={{ fontSize:12, color:PAL.muted, marginBottom:14 }}>Nexus uses AI to assist analysis. Each capability has defined limitations.</div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))', gap:10 }}>
+          {[
+            { name:'Ask Nexus', badge:'AI', color:PAL.navyLight, desc:'Natural language Q&A over campus waste data. Answers are grounded in available records and clearly note data limitations. No unsupported claims.' },
+            { name:'Attribution Engine', badge:'AI', color:PAL.navyLight, desc:'GPS nearest-centroid (84.8% top-1) and RFID lookup (100% when present) for building attribution. Confidence and provenance labels on every prediction.' },
+            { name:'AI Scanner', badge:'AI', color:PAL.navyLight, desc:'CLIP ViT-B/32 similarity scores for photo-based material classification. Scores indicate visual similarity — not recyclability. Requires human verification.' },
+            { name:'RFID/GPS Engine', badge:'AI', color:PAL.navyLight, desc:'Three-tier system: RFID lookup → GPS centroid → abstain. Preserves full provenance. Will not assign attribution without sufficient evidence.' },
+          ].map(({ name, badge, color, desc }) => (
+            <div key={name} className="card" style={{ padding:'10px 14px', background:'#f0f4ff' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:7, marginBottom:4 }}>
+                <span style={{ fontSize:9, fontWeight:800, background:color, color:'white', padding:'2px 6px', borderRadius:999 }}>{badge}</span>
+                <span style={{ fontSize:12, fontWeight:700, color:PAL.navy }}>{name}</span>
+              </div>
+              <div style={{ fontSize:11, color:PAL.muted, lineHeight:1.6 }}>{desc}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop:12, padding:'8px 12px', background:'#f3f4f6', borderRadius:7, fontSize:11, color:PAL.muted }}>
+          <strong>Accuracy claims:</strong> GPS top-1 accuracy (84.8%) is from an 80/20 held-out test on historical LoadMan records. RFID accuracy (100%) applies only to the 179 mapped containers. Classification accuracy for the AI Scanner has not been independently validated.
+        </div>
+      </div>
+
+      {/* Community Benefit */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:14, marginBottom:20 }}>
+        {[
+          { label:'For Students', icon:'🎓', desc:'Understand where your campus waste goes. Explore collection records, learn about material composition, and see what sustainable action looks like at UIUC.', action:'Campus Map', page:'map', ws:'student' },
+          { label:'For F&S Personnel', icon:'⚙️', desc:'Log collection events, track routes and containers, manage waste audits, and access operational analytics — all from one platform.', action:'Collection Log', page:'collection', ws:'fs' },
+          { label:'For Researchers', icon:'🔬', desc:'Analyze historical LoadMan records, explore attribution model performance, review data pipeline quality gates, and query the dataset with Ask Nexus.', action:'Waste Explorer', page:'overview', ws:'fs' },
+        ].map(({ label, icon, desc, action, page, ws }) => (
+          <div key={label} className="card" style={{ padding:18, background:'white' }}>
+            <div style={{ fontSize:24, marginBottom:8 }}>{icon}</div>
+            <div style={{ fontSize:13, fontWeight:700, color:PAL.navy, marginBottom:6 }}>{label}</div>
+            <div style={{ fontSize:12, color:PAL.muted, lineHeight:1.65, marginBottom:14 }}>{desc}</div>
+            <button className="btn btn-primary btn-sm" onClick={()=>{ setWorkspace(ws); setActive(page); }}>{action} →</button>
+          </div>
+        ))}
+      </div>
+
+      {/* Insight flow — Betsy's chain */}
+      <div className="card" style={{ padding:16, marginBottom:8, background:'#f8f5ee', border:`1px solid ${PAL.border}` }}>
+        <div style={{ fontSize:12, fontWeight:700, color:PAL.navy, marginBottom:10 }}>The Waste Intelligence Chain</div>
+        <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
+          {['Collection quantity','Source attribution','Waste composition','Actionable insights'].map((step,i,arr)=>(
+            <React.Fragment key={step}>
+              <div style={{ background:'white', borderRadius:8, padding:'7px 12px', fontSize:12, fontWeight:600, color:PAL.navy, border:`1px solid ${PAL.border}` }}>{step}</div>
+              {i < arr.length-1 && <span style={{ color:PAL.amber, fontWeight:800, fontSize:16 }}>→</span>}
+            </React.Fragment>
+          ))}
+        </div>
+        <div style={{ marginTop:10, fontSize:11, color:PAL.muted }}>Waste Audits complement collection records by revealing material composition — enabling the transition from quantity data to quality insights.</div>
+      </div>
+
+    </div>
+  );
+}
+
+function CampusMap({ setActive, onOpenBuilding }) {
+  const [level, setLevel] = useState(0);
+  const [selected, setSelected] = useState('');
+  const [center, setCenter] = useState(CAMPUS_CENTER);
+  const scale = MAP_SCALES[level];
+  const viewCenter = level === 0 ? { lat:40.05, lon:89.05 } : center;
+  const project = ({lat, lon}) => [380 + (viewCenter.lon - lon) * scale * 0.766, 225 + (viewCenter.lat - lat) * scale];
+  const [campusX, campusY] = project(CAMPUS_CENTER);
+  const site = REAL_MODEL.site_centroids[selected];
+  const [selectedX, selectedY] = site ? project(site) : [];
+
+  function zoomToCampus() {
+    setCenter(CAMPUS_CENTER);
+    setLevel(1);
+  }
+
+  function selectSite(name) {
+    setSelected(name);
+    if (name) {
+      setCenter(REAL_MODEL.site_centroids[name]);
+      setLevel(2);
+    } else {
+      zoomToCampus();
+    }
+  }
+
+  function handleMarkerKey(event, action) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      action();
+    }
+  }
+
+  const mapSites = level > 0 ? CAMPUS_SITES.map(name => ({name, point:project(REAL_MODEL.site_centroids[name])}))
+    .filter(({point:[x,y]}) => x > 10 && x < 750 && y > 10 && y < 440) : [];
+  const statePath = level === 0 ? ILLINOIS_BOUNDARY.map(ring => ring.map(([lon,lat],i) =>
+    (i === 0 ? 'M' : 'L') + project({lat,lon:-lon}).map(n => n.toFixed(1)).join(',')).join('') + 'Z').join(' ') : '';
+
+  return (
+    <div className="campus-page">
+      <section className="campus-hero" aria-labelledby="campus-title">
+        <div>
+          <p className="campus-eyebrow">UIUC Facilities &amp; Services / IBM AI Builders Challenge</p>
+          <h1 id="campus-title">EnviroTrap Nexus</h1>
+          <p>Explore campus waste collection, locate historical pickup sites, and verify materials with the AI Scanner.</p>
+        </div>
+        <div className="hero-actions">
+          <button className="btn btn-primary" onClick={()=>setActive('collection')}><NexusIcon name="collection" /> Collection Log</button>
+          <button className="btn hero-secondary" onClick={()=>setActive('scanner')}><NexusIcon name="scanner" /> AI Scanner</button>
+        </div>
+      </section>
+
+      <section className="card campus-panel" aria-labelledby="map-title">
+        <div className="campus-panel-header">
+          <div><h2 id="map-title">Campus map</h2><p>Zoom from Illinois to Urbana–Champaign and select a historical LoadMan site.</p></div>
+          <div className="map-modes" aria-label="Map view">
+            <button aria-pressed={level === 0} onClick={()=>setLevel(0)}>Illinois</button>
+            <button aria-pressed={level > 0} onClick={zoomToCampus}>UIUC campus</button>
+          </div>
+        </div>
+        <div className="campus-content">
+          <div className="map-frame">
+            <svg viewBox="0 0 760 450" className="campus-map" aria-label={level === 0 ? 'Illinois state map' : 'UIUC historical pickup site map'}>
+              <defs>
+                <pattern id="map-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#dbe6ee" /></pattern>
+              </defs>
+              <rect width="760" height="450" fill="url(#map-grid)" />
+              {level === 0 ? <>
+                <path d={statePath} fill="#d7e5f0" fillRule="evenodd" stroke="#7698b0" strokeWidth="1.5" />
+                <text x="28" y="42" className="map-label">ILLINOIS</text>
+                <g className="map-marker" role="button" tabIndex="0" aria-label="Zoom to UIUC campus"
+                  onClick={zoomToCampus} onKeyDown={e=>handleMarkerKey(e,zoomToCampus)} transform={`translate(${campusX} ${campusY})`}>
+                  <circle r="20" fill="#ff5f05" fillOpacity=".22" />
+                  <circle r="9" fill="#ff5f05" stroke="white" strokeWidth="2" />
+                  <text x="28" y="5" className="map-callout">UIUC</text>
+                </g>
+              </> : <>
+                <text x="28" y="42" className="map-label">URBANA–CHAMPAIGN</text>
+                {mapSites.filter(({name})=>name !== selected).map(({name,point:[x,y]})=>
+                  <circle key={name} cx={x} cy={y} r="5" fill="#284c70" stroke="white" strokeWidth="1.5" className="map-marker"
+                    aria-label={name} role="button" tabIndex="-1" onClick={()=>selectSite(name)}><title>{name}</title></circle>
+                )}
+                {site && <circle cx={selectedX} cy={selectedY} r="8" fill="#ff5f05" stroke="white" strokeWidth="2" />}
+              </>}
+              <g transform="translate(710 28)" aria-hidden="true"><text className="map-label" x="0" y="0">N</text><path d="M5 9v24m-6-16 6-8 6 8" fill="none" stroke="#36536e" strokeWidth="1.5" /></g>
+            </svg>
+            <div className="map-zoom" aria-label="Zoom controls">
+              <button aria-label="Zoom in" disabled={level === 2} onClick={()=>setLevel(level+1)}>+</button>
+              <button aria-label="Zoom out" disabled={level === 0} onClick={()=>setLevel(level-1)}>−</button>
+            </div>
+          </div>
+          <div className="campus-details">
+            <div>
+              <label htmlFor="campus-site">Find a campus site</label>
+              <select id="campus-site" value={selected} onChange={e=>selectSite(e.target.value)}>
+                <option value="">Choose a building</option>
+                {CAMPUS_SITES.map(name=><option key={name}>{name}</option>)}
+              </select>
+            </div>
+            <div className="site-detail" aria-live="polite">
+              {site ? <>
+                <h3>{selected}</h3>
+                <p>{site.lat.toFixed(5)}° N, {site.lon.toFixed(5)}° W</p>
+                <button className="btn btn-secondary" onClick={()=>onOpenBuilding(selected)}>View building details <NexusIcon name="arrow" /></button>
+              </> : <>
+                <strong>{CAMPUS_SITES.length} historical sites</strong>
+                <p>Campus markers show estimated pickup centroids from LoadMan records.</p>
+              </>}
+            </div>
+          </div>
+        </div>
+        <p className="map-credit">Illinois boundary: U.S. Census Bureau via <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noreferrer">US Atlas</a>. Campus sites: historical LoadMan model.</p>
+      </section>
+    </div>
+  );
+}
+
 // ─── NAVIGATION ───────────────────────────────────────────────────────────────
-// Primary nav — always visible, F&S-first order
-const PRIMARY_NAV = [
-  { id:'collection', label:'Collection Log', icon:'🚛' },
-  { id:'buildings',  label:'Buildings',       icon:'🏢' },
-  { id:'audits',     label:'Waste Audits',     icon:'📋' },
-  { id:'overview',   label:'Waste Explorer',   icon:'📊' },
-  { id:'insights',   label:'Insights',         icon:'💡' },
-  { id:'nexus',      label:'Ask Nexus',        icon:'💬', badge:'AI' },
+// Student workspace nav
+const STUDENT_NAV = [
+  { id:'home',      label:'Home' },
+  { id:'map',       label:'Campus Map' },
+  { id:'overview',  label:'Waste Explorer' },
+  { id:'buildings', label:'Buildings' },
+  { id:'insights',  label:'Sustainability Insights' },
+  { id:'nexus',     label:'Ask Nexus', badge:'AI' },
 ];
 
-// Secondary collapsible groups — all features remain fully accessible
-const SECONDARY_GROUPS = [
+// F&S Operations workspace nav (primary)
+const FS_PRIMARY_NAV = [
+  { id:'home',       label:'Home' },
+  { id:'collection', label:'Collection Log' },
+  { id:'buildings',  label:'Buildings & Routes' },
+  { id:'audits',     label:'Waste Audits' },
+  { id:'insights',   label:'Analytics' },
+  { id:'nexus',      label:'Ask Nexus', badge:'AI' },
+  { id:'scanner',    label:'AI Scanner', badge:'AI' },
+  { id:'reports',    label:'Reports' },
+  { id:'interventions', label:'Interventions' },
+];
+
+// F&S secondary (always collapsible)
+const FS_SECONDARY_GROUPS = [
   {
     label: 'Data & Research',
     items: [
-      { id:'pipeline',     label:'Data Pipeline',       icon:'🔬' },
-      { id:'attribution',  label:'Attribution Engine',  icon:'🤖', badge:'AI' },
-      { id:'reports',      label:'Reports',             icon:'📄' },
-      { id:'settings',     label:'Settings',            icon:'⚙️' },
-    ],
-  },
-  {
-    label: 'Tools',
-    items: [
-      { id:'scanner',       label:'AI Scanner',    icon:'📷', badge:'AI' },
-      { id:'interventions', label:'Interventions', icon:'🎯' },
+      { id:'pipeline',    label:'Data Pipeline' },
+      { id:'attribution', label:'Attribution Engine', badge:'AI' },
+      { id:'overview',    label:'Waste Explorer' },
+      { id:'settings',    label:'Settings' },
     ],
   },
 ];
 
 // Flat list used only by legacy references (none remaining, but kept for safety)
-const NAV = [...PRIMARY_NAV, ...SECONDARY_GROUPS.flatMap(g => g.items)];
+const PRIMARY_NAV = STUDENT_NAV;
+const SECONDARY_GROUPS = FS_SECONDARY_GROUPS;
+const NAV = [...STUDENT_NAV, ...FS_PRIMARY_NAV, ...FS_SECONDARY_GROUPS.flatMap(g => g.items)];
 
 function NavItem({ item, active, setActive, collapsed }) {
   return (
     <button key={item.id} onClick={()=>setActive(item.id)}
       className={'nav-item ' + (active===item.id?'active':'')}
+      aria-label={item.label} aria-current={active===item.id?'page':undefined}
       style={{ color:active===item.id?'white':'#abc1df', fontWeight:active===item.id?600:400, fontSize:13 }}>
-      <span style={{ fontSize:15, flexShrink:0 }}>{item.icon}</span>
+      <NexusIcon name={item.id} />
       {!collapsed&&(<span style={{ display:'flex', alignItems:'center', gap:6 }}>{item.label}{item.badge&&<span style={{ background:PAL.amber, color:PAL.navy, fontSize:9, fontWeight:800, padding:'1px 5px', borderRadius:8 }}>{item.badge}</span>}</span>)}
     </button>
   );
 }
 
-function Sidebar({ active, setActive, collapsed, setCollapsed }) {
+function WorkspaceSwitcher({ workspace, setWorkspace, collapsed }) {
+  if (collapsed) return null;
+  return (
+    <div style={{ display:'flex', margin:'10px 10px 2px', borderRadius:8, background:'rgba(0,0,0,.18)', padding:3, gap:3 }}>
+      {[['student','🎓 Student'],['fs','⚙️ F&S Ops']].map(([id,label])=>(
+        <button key={id} onClick={()=>setWorkspace(id)}
+          style={{ flex:1, padding:'5px 4px', borderRadius:6, border:'none', cursor:'pointer', fontSize:11, fontWeight:workspace===id?700:500,
+            background:workspace===id?'#FF5F05':'transparent', color:workspace===id?'white':'#80a2ce', transition:'all .15s' }}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Sidebar({ active, setActive, workspace, setWorkspace, collapsed, setCollapsed }) {
   const [openGroups, setOpenGroups] = React.useState({});
   function toggleGroup(label) { setOpenGroups(function(x){ var n=Object.assign({},x); n[label]=!n[label]; return n; }); }
+  const primaryNav = workspace === 'fs' ? FS_PRIMARY_NAV : STUDENT_NAV;
+  const secondaryGroups = workspace === 'fs' ? FS_SECONDARY_GROUPS : [];
   return (
-    <div style={{ background:PAL.navy, minHeight:'100vh', width:collapsed?56:230, flexShrink:0, display:'flex', flexDirection:'column', transition:'width .2s', overflowX:'hidden' }}>
+    <div className={'app-sidebar' + (collapsed?' is-collapsed':'')}>
       <div style={{ display:'flex', alignItems:'center', gap:10, padding:'14px 12px', borderBottom:'1px solid rgba(255,255,255,.1)' }}>
-        <div style={{ width:32, height:32, borderRadius:8, background:PAL.amber, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700, fontSize:13, color:PAL.navy, flexShrink:0 }}>ET</div>
-        {!collapsed&&(<div><div style={{ fontWeight:700, fontSize:13, color:'#fff', lineHeight:1.2 }}>EnviroTrap</div><div style={{ fontSize:10, color:'#80a2ce' }}>Nexus · UIUC F&S</div></div>)}
-        <button onClick={()=>setCollapsed(x=>!x)} style={{ marginLeft:'auto', background:'none', border:'none', color:'#80a2ce', cursor:'pointer', fontSize:18, padding:0, lineHeight:1 }}>{collapsed?'>':'<'}</button>
+        <div style={{ width:32, height:32, borderRadius:8, background:'#FF5F05', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700, fontSize:13, color:PAL.navy, flexShrink:0 }}>ET</div>
+        {!collapsed&&(<div><div className="brand-name">EnviroTrap Nexus</div><div className="brand-caption">UIUC Facilities &amp; Services</div></div>)}
+        <button aria-label={collapsed?'Expand navigation':'Collapse navigation'} aria-expanded={!collapsed} onClick={()=>setCollapsed(x=>!x)} style={{ marginLeft:'auto', background:'none', border:'none', color:'#80a2ce', cursor:'pointer', fontSize:18, padding:0, lineHeight:1 }}>{collapsed?'>':'<'}</button>
       </div>
-      <nav style={{ flex:1, paddingTop:6, overflowY:'auto' }}>
-        {PRIMARY_NAV.map(function(item){ return <NavItem key={item.id} item={item} active={active} setActive={setActive} collapsed={collapsed} />; })}
-        {!collapsed && <div style={{ height:1, background:'rgba(255,255,255,.08)', margin:'6px 12px' }} />}
-        {SECONDARY_GROUPS.map(function(group){
+      <WorkspaceSwitcher workspace={workspace} setWorkspace={setWorkspace} collapsed={collapsed} />
+      <nav aria-label="Main navigation" className="app-nav">
+        {primaryNav.map(function(item){ return <NavItem key={item.id} item={item} active={active} setActive={setActive} collapsed={collapsed} />; })}
+        {secondaryGroups.length > 0 && !collapsed && <div style={{ height:1, background:'rgba(255,255,255,.08)', margin:'6px 12px' }} />}
+        {secondaryGroups.map(function(group){
           var anyActive = group.items.some(function(i){ return i.id===active; });
           var isOpen = openGroups[group.label] || anyActive;
           return (
@@ -2489,23 +2849,34 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
           );
         })}
       </nav>
-      {!collapsed&&<div style={{ padding:'10px 12px', borderTop:'1px solid rgba(255,255,255,.1)', fontSize:10, color:'#5683be' }}>v0.6.0 - Phase 2 Navigation</div>}
     </div>
   );
 }
 
 // ─── APP ROOT ─────────────────────────────────────────────────────────────────
 function App() {
-  const [active, setActive] = useState('collection');
+  const [active, setPage] = useState('home');
+  const [building, setBuilding] = useState(null);
+  const [workspace, setWorkspace] = useState('student');
+  function setActive(page) {
+    setBuilding(null);
+    setPage(page);
+  }
+  function openBuilding(name) {
+    setBuilding(name);
+    setPage('buildings');
+  }
   const [collapsed, setCollapsed] = useState(false);
 
   const PAGES = {
+    home: <NexusHome setActive={setActive} setWorkspace={setWorkspace} />,
+    map: <CampusMap setActive={setActive} onOpenBuilding={openBuilding} />,
     overview: <Overview setActive={setActive} />,
     attribution: <AttributionEngineUI setActive={setActive} />,
     pipeline: <DataPipeline />,
     nexus: <AskNexus />,
     collection: <CollectionLog />,
-    buildings: <BuildingDashboard />,
+    buildings: <BuildingDashboard key={building} initialBuilding={building} />,
     audits: <WasteAudits />,
     insights: <InsightsEngine />,
     interventions: <Interventions />,
@@ -2517,9 +2888,9 @@ function App() {
   return (
     <div style={{ display:'flex', flexDirection:'column', minHeight:'100vh' }}>
       <DemoBanner />
-      <div style={{ display:'flex', flex:1 }}>
-        <Sidebar active={active} setActive={setActive} collapsed={collapsed} setCollapsed={setCollapsed} />
-        <main style={{ flex:1, overflowY:'auto', background:'#f8f5ee' }}>
+      <div className="app-layout">
+        <Sidebar active={active} setActive={setActive} workspace={workspace} setWorkspace={setWorkspace} collapsed={collapsed} setCollapsed={setCollapsed} />
+        <main className="app-main">
           {PAGES[active]||null}
         </main>
       </div>
