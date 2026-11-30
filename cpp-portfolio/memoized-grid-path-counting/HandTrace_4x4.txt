@@ -1,0 +1,47 @@
+
+Lab 10 - Part A
+4x4 Grid Hand Trace
+
+Start: (1,1)
+End: (4,4)
+
+R = Move Right
+U = Move Up
+
+Each path needs 3 right moves and 3 up moves.
+
+All 20 possible paths:
+
+1.  R R R U U U
+2.  R R U R U U
+3.  R R U U R U
+4.  R R U U U R
+5.  R U R R U U
+6.  R U R U R U
+7.  R U R U U R
+8.  R U U R R U
+9.  R U U R U R
+10. R U U U R R
+11. U R R R U U
+12. U R R U R U
+13. U R R U U R
+14. U R U R R U
+15. U R U R U R
+16. U R U U R R
+17. U U R R R U
+18. U U R R U R
+19. U U R U R R
+20. U U U R R R
+
+Total moves = 6
+Right moves = 3
+Up moves = 3
+
+Number of paths = 6! / (3! * 3!)
+                = 720 / (6 * 6)
+                = 20
+
+Original NumPaths result: 20
+Memoized NumPaths result: 20
+
+Both versions match my hand trace.

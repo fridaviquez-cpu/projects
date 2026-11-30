@@ -1,5 +1,9 @@
 # Projects
 
+## C++ Algorithms & Data Structures
+
+Explore the [C++ Algorithms & Data Structures portfolio](cpp-portfolio/README.md): interactive games, arrays, linked structures, trees, hashing, graph search, and multithreaded sorting. Each entry is titled by its implementation rather than an assignment number.
+
 Apps I've built — most on Replit, a couple elsewhere. Click into any project
 below for what it does and a link to the live demo.
 
