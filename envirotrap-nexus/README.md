@@ -46,14 +46,27 @@ Connecting fragmented waste data enables UIUC to move from "we collected X tons"
 | **AI Scanner** | CLIP ViT-B/32 similarity scoring for photo-based material classification | Scores indicate visual similarity — not recyclability |
 | **RFID/GPS Engine** | Three-tier: RFID → GPS centroid → abstain | Will not assign attribution without sufficient evidence |
 
-### IBM Bob's Development Contributions
+### How We Used IBM Bob — Frida + Tajuan
 
-EnviroTrap Nexus was built with IBM Bob as the primary development assistant across multiple phases:
+**IBM Bob was our primary AI-assisted development tool through much of the prototype build.** Both team members used Bob for substantive implementation and iteration, while retaining responsibility for project decisions, reviewing outputs, testing and integration.
 
-- **Phase 0:** Historical data labels, KPI gates, collection log data-quality safeguards
-- **Phase 1:** Collection log workflow, waste audit schema, building dashboard, KPI formula review
-- **Phase 2:** Navigation consolidation, primary nav and collapsible secondary groups
-- **Final Integration:** Workspace switcher (Student / F&S), NexusHome landing page, three-level analysis framework, Illini Union pilot proposal, Frida's PR merge (campus map + storyboard)
+**Tajuan Pickett-Pinex (TJ) — core Nexus platform and waste-data intelligence**
+- Used Bob to prototype and iterate on the React/JavaScript single-page application, dashboards, navigation and student/operations workflows.
+- Bob-assisted development included the Collection Log, building dashboard, waste-audit workflow, data-quality safeguards, provenance labels and deterministic Ask Nexus.
+- Used Bob during historical LoadMan data analysis, the RFID failure investigation, and development and evaluation of the GPS nearest-centroid building-attribution approach.
+- Continued coordinating integration and the final product experience.
+
+**Frida Viquez — AI waste scanner and integration**
+- Used Bob to develop an initial Python/Streamlit waste-scanning prototype with photo upload, a UIUC building selector, CLIP ViT-B/32 material suggestions, human correction and SQLite observation storage.
+- Used Bob-assisted development to adapt the scanner into a Python/FastAPI backend and integrate the AI Scanner into the team's React Nexus interface.
+- Contributed the UIUC interactive campus map, six-scene educational storyboard and Illinois blue/orange visual refresh during the later project phase.
+
+**What happened when Bob credits ran out**
+- We used our available Bob credits heavily during development and ultimately exhausted them.
+- The team continued code review, testing, integration, UI improvements and documentation after that point using our own engineering work and other available tools.
+- Reaching the credit limit is a **development constraint we experienced**, not evidence that Bob wrote the entire finished project. Our takeaway is that IBM Bob helped two students develop a more ambitious working prototype, while human judgment and verification remained important.
+
+**Evidence and limitations:** The repository contains the Nexus frontend and related features; Frida's scanner backend is maintained separately. Specific Bob prompts or session screenshots should be shown if available in the final narrated demo. Bob is a **development assistant**, not the runtime vision model: the photo scanner uses pretrained CLIP, and Ask Nexus is deterministic rather than an LLM. The platform is a research prototype, not a live or officially deployed UIUC waste system.
 
 ### Current Limitations
 
