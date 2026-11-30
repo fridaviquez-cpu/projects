@@ -6704,7 +6704,7 @@ function BuildingDashboard({
       border: `1px solid ${PAL.amber}`,
       borderRadius: 7,
       padding: '10px 14px',
-      marginBottom: 16,
+      marginBottom: 10,
       fontSize: 12,
       color: PAL.text,
       lineHeight: 1.6
@@ -6713,7 +6713,7 @@ function BuildingDashboard({
     style: {
       color: PAL.amberDark
     }
-  }, "Data provenance:"), " Building names are real UIUC campus sites. Pickup counts are from RFID-matched LoadMan records — building attribution was inferred from container tags, not confirmed by F&S staff. Metrics shown only when source data exists. Rate KPIs require verified collection or audit records."), /*#__PURE__*/React.createElement("input", {
+  }, "Data provenance:"), " Building names are real UIUC campus sites. Pickup counts are from RFID-matched LoadMan records — building attribution was inferred from container tags, not confirmed by F&S staff. Metrics shown only when source data exists. Rate KPIs require verified collection or audit records."), /*#__PURE__*/React.createElement("div",{style:{background:'#eff6ff',border:'1px solid #bfdbfe',borderRadius:7,padding:'8px 14px',marginBottom:16,fontSize:11,color:'#1e3a5f',lineHeight:1.6}},/*#__PURE__*/React.createElement("strong",null,"Analysis level note:")," Most LoadMan pickups are route-level collections shared across multiple buildings. Individual building weights can only be shown when a container is uniquely identified (e.g. dedicated compactor with confirmed RFID). Pickup counts here reflect RFID-matched records \u2014 not verified per-building waste generation."), /*#__PURE__*/React.createElement("input", {
     style: {
       width: '100%',
       marginBottom: 14,
@@ -6798,6 +6798,7 @@ const CAMPUS_CENTER = {
 const CAMPUS_SITES = Object.keys(REAL_MODEL.site_centroids).sort((a, b) => a.localeCompare(b));
 const MAP_SCALES = [66, 7200, 21000];
 const ICON_PATHS = {
+  home: 'M3 12l9-9 9 9 M5 10v10h5v-5h4v5h5V10',
   map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
   collection: 'M3 5h12v12H3z M15 9h4l2 4v4h-6 M7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   scanner: 'M4 7h4l2-3h4l2 3h4v13H4z M16 13a4 4 0 1 0-8 0 4 4 0 0 0 8 0z',
@@ -7050,61 +7051,17 @@ function CampusMap({
 }
 
 // ─── NAVIGATION ───────────────────────────────────────────────────────────────
-// Primary nav — always visible, F&S-first order
-const PRIMARY_NAV = [{
-  id: 'map',
-  label: 'Campus Map'
-}, {
-  id: 'collection',
-  label: 'Collection Log'
-}, {
-  id: 'scanner',
-  label: 'AI Scanner'
-}, {
-  id: 'buildings',
-  label: 'Buildings'
-}, {
-  id: 'audits',
-  label: 'Waste Audits'
-}, {
-  id: 'overview',
-  label: 'Waste Explorer'
-}, {
-  id: 'insights',
-  label: 'Insights'
-}, {
-  id: 'nexus',
-  label: 'Ask Nexus',
-  badge: 'AI'
-}];
+const STUDENT_NAV = [{id:'home',label:'Home'},{id:'map',label:'Campus Map'},{id:'overview',label:'Waste Explorer'},{id:'buildings',label:'Buildings'},{id:'insights',label:'Sustainability Insights'},{id:'nexus',label:'Ask Nexus',badge:'AI'}];
+const FS_PRIMARY_NAV = [{id:'home',label:'Home'},{id:'collection',label:'Collection Log'},{id:'buildings',label:'Buildings & Routes'},{id:'audits',label:'Waste Audits'},{id:'insights',label:'Analytics'},{id:'nexus',label:'Ask Nexus',badge:'AI'},{id:'scanner',label:'AI Scanner',badge:'AI'},{id:'reports',label:'Reports'},{id:'interventions',label:'Interventions'}];
+const FS_SECONDARY_GROUPS = [{label:'Data & Research',items:[{id:'pipeline',label:'Data Pipeline'},{id:'attribution',label:'Attribution Engine',badge:'AI'},{id:'overview',label:'Waste Explorer'},{id:'settings',label:'Settings'}]}];
+const PRIMARY_NAV = STUDENT_NAV;
+const SECONDARY_GROUPS = FS_SECONDARY_GROUPS;
+const NAV = [...STUDENT_NAV,...FS_PRIMARY_NAV,...FS_SECONDARY_GROUPS.flatMap(g=>g.items)];
 
-// Secondary collapsible groups — all features remain fully accessible
-const SECONDARY_GROUPS = [{
-  label: 'Data & Research',
-  items: [{
-    id: 'pipeline',
-    label: 'Data Pipeline'
-  }, {
-    id: 'attribution',
-    label: 'Attribution Engine',
-    badge: 'AI'
-  }, {
-    id: 'reports',
-    label: 'Reports'
-  }, {
-    id: 'settings',
-    label: 'Settings'
-  }]
-}, {
-  label: 'Tools',
-  items: [{
-    id: 'interventions',
-    label: 'Interventions'
-  }]
-}];
-
-// Flat list used only by legacy references (none remaining, but kept for safety)
-const NAV = [...PRIMARY_NAV, ...SECONDARY_GROUPS.flatMap(g => g.items)];
+function WorkspaceSwitcher({workspace,setWorkspace,collapsed}){
+  if(collapsed)return null;
+  return /*#__PURE__*/React.createElement("div",{style:{display:'flex',margin:'10px 10px 2px',borderRadius:8,background:'rgba(0,0,0,.18)',padding:3,gap:3}},[['student','\uD83C\uDF93 Student'],['fs','\u2699\uFE0F F&S Ops']].map(([id,label])=>/*#__PURE__*/React.createElement("button",{key:id,onClick:()=>setWorkspace(id),style:{flex:1,padding:'5px 4px',borderRadius:6,border:'none',cursor:'pointer',fontSize:11,fontWeight:workspace===id?700:500,background:workspace===id?'#FF5F05':'transparent',color:workspace===id?'white':'#80a2ce',transition:'all .15s'}},label)));
+}
 function NavItem({
   item,
   active,
@@ -7141,126 +7098,101 @@ function NavItem({
     }
   }, item.badge)));
 }
-function Sidebar({
-  active,
-  setActive,
-  collapsed,
-  setCollapsed
-}) {
-  const [openGroups, setOpenGroups] = React.useState({});
-  function toggleGroup(label) {
-    setOpenGroups(function (x) {
-      var n = Object.assign({}, x);
-      n[label] = !n[label];
-      return n;
-    });
-  }
-  return /*#__PURE__*/React.createElement("div", {
-    className: 'app-sidebar' + (collapsed ? ' is-collapsed' : '')
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 10,
-      padding: '14px 12px',
-      borderBottom: '1px solid rgba(255,255,255,.1)'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 32,
-      height: 32,
-      borderRadius: 8,
-      background: '#FF5F05',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontWeight: 700,
-      fontSize: 13,
-      color: PAL.navy,
-      flexShrink: 0
-    }
-  }, "ET"), !collapsed && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "brand-name"
-  }, "EnviroTrap Nexus"), /*#__PURE__*/React.createElement("div", {
-    className: "brand-caption"
-  }, "UIUC Facilities & Services")), /*#__PURE__*/React.createElement("button", {
-    "aria-label": collapsed ? 'Expand navigation' : 'Collapse navigation',
-    "aria-expanded": !collapsed,
-    onClick: () => setCollapsed(x => !x),
-    style: {
-      marginLeft: 'auto',
-      background: 'none',
-      border: 'none',
-      color: '#80a2ce',
-      cursor: 'pointer',
-      fontSize: 18,
-      padding: 0,
-      lineHeight: 1
-    }
-  }, collapsed ? '>' : '<')), /*#__PURE__*/React.createElement("nav", {
-    "aria-label": "Main navigation",
-    className: "app-nav"
-  }, PRIMARY_NAV.map(function (item) {
-    return /*#__PURE__*/React.createElement(NavItem, {
-      key: item.id,
-      item: item,
-      active: active,
-      setActive: setActive,
-      collapsed: collapsed
-    });
-  }), !collapsed && /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: 1,
-      background: 'rgba(255,255,255,.08)',
-      margin: '6px 12px'
-    }
-  }), SECONDARY_GROUPS.map(function (group) {
-    var anyActive = group.items.some(function (i) {
-      return i.id === active;
-    });
-    var isOpen = openGroups[group.label] || anyActive;
-    return /*#__PURE__*/React.createElement("div", {
-      key: group.label
-    }, !collapsed && /*#__PURE__*/React.createElement("button", {
-      onClick: function () {
-        toggleGroup(group.label);
-      },
-      style: {
-        width: '100%',
-        background: 'none',
-        border: 'none',
-        color: '#6b8bb5',
-        fontSize: 10,
-        fontWeight: 700,
-        textTransform: 'uppercase',
-        letterSpacing: '.07em',
-        padding: '5px 14px 3px',
-        textAlign: 'left',
-        cursor: 'pointer',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }
-    }, group.label, /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 9
-      }
-    }, isOpen ? '▾' : '▸')), (isOpen || collapsed) && group.items.map(function (item) {
-      return /*#__PURE__*/React.createElement(NavItem, {
-        key: item.id,
-        item: item,
-        active: active,
-        setActive: setActive,
-        collapsed: collapsed
-      });
-    }));
-  })));
+function Sidebar({active,setActive,workspace,setWorkspace,collapsed,setCollapsed}){
+  const [openGroups,setOpenGroups]=React.useState({});
+  function toggleGroup(label){setOpenGroups(function(x){var n=Object.assign({},x);n[label]=!n[label];return n;});}
+  const primaryNav=workspace==='fs'?FS_PRIMARY_NAV:STUDENT_NAV;
+  const secondaryGroups=workspace==='fs'?FS_SECONDARY_GROUPS:[];
+  return /*#__PURE__*/React.createElement("div",{className:'app-sidebar'+(collapsed?' is-collapsed':'')},
+    /*#__PURE__*/React.createElement("div",{style:{display:'flex',alignItems:'center',gap:10,padding:'14px 12px',borderBottom:'1px solid rgba(255,255,255,.1)'}},
+      /*#__PURE__*/React.createElement("div",{style:{width:32,height:32,borderRadius:8,background:'#FF5F05',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:13,color:PAL.navy,flexShrink:0}},"ET"),
+      !collapsed&&/*#__PURE__*/React.createElement("div",null,/*#__PURE__*/React.createElement("div",{className:"brand-name"},"EnviroTrap Nexus"),/*#__PURE__*/React.createElement("div",{className:"brand-caption"},"UIUC Facilities & Services")),
+      /*#__PURE__*/React.createElement("button",{"aria-label":collapsed?'Expand navigation':'Collapse navigation',"aria-expanded":!collapsed,onClick:()=>setCollapsed(x=>!x),style:{marginLeft:'auto',background:'none',border:'none',color:'#80a2ce',cursor:'pointer',fontSize:18,padding:0,lineHeight:1}},collapsed?'>':'<')),
+    /*#__PURE__*/React.createElement(WorkspaceSwitcher,{workspace,setWorkspace,collapsed}),
+    /*#__PURE__*/React.createElement("nav",{"aria-label":"Main navigation",className:"app-nav"},
+      primaryNav.map(function(item){return /*#__PURE__*/React.createElement(NavItem,{key:item.id,item,active,setActive,collapsed});}),
+      secondaryGroups.length>0&&!collapsed&&/*#__PURE__*/React.createElement("div",{style:{height:1,background:'rgba(255,255,255,.08)',margin:'6px 12px'}}),
+      secondaryGroups.map(function(group){
+        var anyActive=group.items.some(function(i){return i.id===active;});
+        var isOpen=openGroups[group.label]||anyActive;
+        return /*#__PURE__*/React.createElement("div",{key:group.label},
+          !collapsed&&/*#__PURE__*/React.createElement("button",{onClick:function(){toggleGroup(group.label);},style:{width:'100%',background:'none',border:'none',color:'#6b8bb5',fontSize:10,fontWeight:700,textTransform:'uppercase',letterSpacing:'.07em',padding:'5px 14px 3px',textAlign:'left',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}},group.label,/*#__PURE__*/React.createElement("span",{style:{fontSize:9}},isOpen?'▾':'▸')),
+          (isOpen||collapsed)&&group.items.map(function(item){return /*#__PURE__*/React.createElement(NavItem,{key:item.id,item,active,setActive,collapsed});})
+        );
+      })
+    )
+  );
+}
+
+// ─── NEXUS HOME ───────────────────────────────────────────────────────────────
+function NexusHome({setActive,setWorkspace}){
+  return /*#__PURE__*/React.createElement("div",{style:{padding:'28px 24px',maxWidth:900,margin:'0 auto'}},
+    /*#__PURE__*/React.createElement("div",{style:{background:'linear-gradient(115deg,#13294b,#234976)',borderRadius:18,padding:'30px 32px',marginBottom:24,color:'white',position:'relative',overflow:'hidden'}},
+      /*#__PURE__*/React.createElement("div",{style:{position:'absolute',width:280,height:280,border:'1px solid rgba(255,255,255,.12)',borderRadius:'50%',right:-60,top:-120,pointerEvents:'none'}}),
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:11,fontWeight:800,letterSpacing:'.13em',color:'#ff9f4a',marginBottom:10,textTransform:'uppercase'}},"IBM AI for Good Challenge \u00B7 UIUC"),
+      /*#__PURE__*/React.createElement("h1",{style:{margin:'0 0 10px',fontSize:'clamp(24px,3.5vw,38px)',fontWeight:850,letterSpacing:'-.04em',lineHeight:1.1}},"EnviroTrap Nexus"),
+      /*#__PURE__*/React.createElement("p",{style:{margin:'0 0 20px',fontSize:15,lineHeight:1.75,color:'#b8d0ea',maxWidth:580}},"A campus waste intelligence platform for the University of Illinois at Urbana\u2013Champaign \u2014 connecting collection records, waste audits, and AI-assisted analysis to help students and F&S personnel understand and improve campus waste outcomes."),
+      /*#__PURE__*/React.createElement("div",{style:{display:'flex',gap:10,flexWrap:'wrap'}},
+        /*#__PURE__*/React.createElement("button",{className:"btn",style:{background:'#ff5f05',color:'white',border:'none'},onClick:()=>{setWorkspace('student');setActive('map');}},"🎓 Student Experience →"),
+        /*#__PURE__*/React.createElement("button",{className:"btn btn-secondary",style:{background:'rgba(255,255,255,.1)',border:'1px solid rgba(255,255,255,.25)',color:'white'},onClick:()=>{setWorkspace('fs');setActive('collection');}},"⚙️ F&S Operations →")
+      )
+    ),
+    /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:14,marginBottom:20}},
+      /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,borderLeft:'4px solid #dc2626'}},/*#__PURE__*/React.createElement("div",{style:{fontSize:11,fontWeight:800,letterSpacing:'.1em',color:'#dc2626',marginBottom:8,textTransform:'uppercase'}},"The Problem"),/*#__PURE__*/React.createElement("p",{style:{margin:0,fontSize:13,lineHeight:1.75,color:PAL.text}},"Campus waste information is fragmented across multiple systems. It is difficult to understand waste quantity, origin, composition, and opportunities for improvement \u2014 making data-driven sustainability action hard to coordinate.")),
+      /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,borderLeft:'4px solid #2d6a4f'}},/*#__PURE__*/React.createElement("div",{style:{fontSize:11,fontWeight:800,letterSpacing:'.1em',color:'#2d6a4f',marginBottom:8,textTransform:'uppercase'}},"The Solution"),/*#__PURE__*/React.createElement("p",{style:{margin:0,fontSize:13,lineHeight:1.75,color:PAL.text}},"Nexus brings these information sources together in one place, clearly distinguishing what is known, what is estimated, and what requires further investigation \u2014 enabling responsible analysis and targeted action."))
+    ),
+    /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,marginBottom:20}},
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:13,fontWeight:700,color:PAL.navy,marginBottom:4}},"Three Levels of Waste Analysis"),
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:12,color:PAL.muted,marginBottom:14,lineHeight:1.6}},"Nexus distinguishes between analysis levels because weights recorded at the route level cannot be reliably assigned to individual buildings without additional evidence."),
+      /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:12}},
+        [{label:'Building Level',color:'#2d6a4f',bg:'#f0fdf4',desc:'Identifiable waste sources with supporting evidence \u2014 e.g. a dedicated compactor, confirmed container assignment, or verified audit. Weights can be attributed to a specific building.'},{label:'Route Level',color:'#1e3a5f',bg:'#eff6ff',desc:'Shared collection routes where multiple buildings contribute to the same pickup. Individual building weights cannot be reliably separated without additional data.'},{label:'Campus Level',color:'#7c3aed',bg:'#f5f3ff',desc:'Aggregate waste generation, composition, and sustainability trends across all campus sites. The broadest view \u2014 appropriate for high-level benchmarking and goal setting.'}].map(({label,color,bg,desc})=>/*#__PURE__*/React.createElement("div",{key:label,style:{background:bg,borderRadius:10,padding:'14px 16px',border:`1px solid ${color}30`}},/*#__PURE__*/React.createElement("div",{style:{fontSize:12,fontWeight:800,color,marginBottom:6}},label),/*#__PURE__*/React.createElement("div",{style:{fontSize:12,color:PAL.text,lineHeight:1.65}},desc)))
+      ),
+      /*#__PURE__*/React.createElement("div",{style:{marginTop:12,padding:'8px 12px',background:'#fffbeb',borderRadius:7,fontSize:11,color:'#92400e',borderLeft:'3px solid #e9a825'}},/*#__PURE__*/React.createElement("strong",null,"Important:")," Route-level weights are never assigned to individual buildings without supporting evidence. Where data is unavailable, Nexus explains why rather than generating unsupported estimates.")
+    ),
+    /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,marginBottom:20}},
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:13,fontWeight:700,color:PAL.navy,marginBottom:4}},"Data Sources"),
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:12,color:PAL.muted,marginBottom:14}},"Nexus integrates campus waste data from multiple systems. Not all integrations are complete."),
+      /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))',gap:10}},
+        [{name:'K2 / LoadMan',status:'available',desc:'Collection quantity records. 79,533 historical records analyzed; 9,989 fully usable with RFID attribution.'},{name:'Waste Audits (Rego)',status:'available',desc:'Material composition and contamination data from manual audits. Demo audits included; operational integration pending.'},{name:'Driver Route Sheets',status:'planned',desc:'Building, route, dumpster, and container assignments. Would enable reliable route-level attribution.'},{name:'WTS Weight Tickets',status:'planned',desc:'Vehicle, material, location, and weight records from the transfer station.'},{name:'GFL Invoices & Rebates',status:'planned',desc:'Financial information: hauling costs, recycling rebates, and material recovery values.'},{name:'Computer Vision',status:'available',desc:'AI Scanner provides supplemental material observations using CLIP similarity scoring. Not a recyclability determination.'}].map(({name,status,desc})=>/*#__PURE__*/React.createElement("div",{key:name,className:"card",style:{padding:'10px 14px',background:status==='available'?'#f0fdf4':'#fafafa'}},/*#__PURE__*/React.createElement("div",{style:{display:'flex',alignItems:'center',gap:7,marginBottom:4}},/*#__PURE__*/React.createElement("span",{style:{fontSize:10,fontWeight:800,padding:'2px 7px',borderRadius:999,background:status==='available'?'#cce5d8':'#e5e7eb',color:status==='available'?'#1a3d30':'#6b7280'}},status==='available'?'\u2713 Available':'\u29E6 Planned'),/*#__PURE__*/React.createElement("span",{style:{fontSize:12,fontWeight:700,color:PAL.navy}},name)),/*#__PURE__*/React.createElement("div",{style:{fontSize:11,color:PAL.muted,lineHeight:1.6}},desc)))
+      )
+    ),
+    /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,marginBottom:20,borderLeft:'4px solid #ff5f05',background:'#fff8f5'}},
+      /*#__PURE__*/React.createElement("div",{style:{display:'flex',alignItems:'center',gap:8,marginBottom:8}},
+        /*#__PURE__*/React.createElement("span",{style:{fontSize:10,fontWeight:800,background:'#ff5f05',color:'white',padding:'2px 8px',borderRadius:999,letterSpacing:'.06em'}},"PROPOSED PILOT"),
+        /*#__PURE__*/React.createElement("div",{style:{fontSize:13,fontWeight:700,color:PAL.navy}},"Illini Union Compactor \u2014 Potential Initial Case Study")
+      ),
+      /*#__PURE__*/React.createElement("p",{style:{margin:'0 0 10px',fontSize:13,lineHeight:1.75,color:PAL.text}},"The Illini Union compactor may provide a uniquely identifiable waste source for a building-level analysis pilot. Because the compactor serves a single, known location, collection weights could potentially be linked directly to the building \u2014 enabling a building-level analysis rather than a route-level average."),
+      /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:10,marginBottom:12}},
+        [{step:'1',label:'Identifiable compactor',desc:'Illini Union compactor with known container ID or RFID.'},{step:'2',label:'K2 collection weights',desc:'LoadMan records linked to the specific container.'},{step:'3',label:'Rego composition audit',desc:'Targeted waste audit to determine material composition.'},{step:'4',label:'Building-level insights',desc:'Combined data enables source-level waste characterization.'}].map(({step,label,desc})=>/*#__PURE__*/React.createElement("div",{key:step,style:{background:'white',borderRadius:9,padding:'10px 12px',border:'1px solid #ffdac4'}},/*#__PURE__*/React.createElement("div",{style:{fontSize:11,fontWeight:800,color:'#ff5f05',marginBottom:4}},"Step "+step+": "+label),/*#__PURE__*/React.createElement("div",{style:{fontSize:11,color:PAL.muted,lineHeight:1.6}},desc)))
+      ),
+      /*#__PURE__*/React.createElement("div",{style:{padding:'8px 12px',background:'#fffbeb',borderRadius:7,fontSize:11,color:'#92400e',borderLeft:'3px solid #e9a825'}},/*#__PURE__*/React.createElement("strong",null,"Status:")," Proposed pilot \u2014 pending F&S approval and confirmed data access. No measurements or results have been fabricated. This represents a potential pathway to building-level analysis.")
+    ),
+    /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:18,marginBottom:20}},
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:13,fontWeight:700,color:PAL.navy,marginBottom:4}},"AI Capabilities"),
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:12,color:PAL.muted,marginBottom:14}},"Nexus uses AI to assist analysis. Each capability has defined limitations."),
+      /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:10}},
+        [{name:'Ask Nexus',desc:'Natural language Q&A over campus waste data. Answers are grounded in available records and clearly note data limitations. No unsupported claims.'},{name:'Attribution Engine',desc:'GPS nearest-centroid (84.8% top-1) and RFID lookup (100% when present) for building attribution. Confidence and provenance labels on every prediction.'},{name:'AI Scanner',desc:'CLIP ViT-B/32 similarity scores for photo-based material classification. Scores indicate visual similarity \u2014 not recyclability. Requires human verification.'},{name:'RFID/GPS Engine',desc:'Three-tier system: RFID lookup \u2192 GPS centroid \u2192 abstain. Preserves full provenance. Will not assign attribution without sufficient evidence.'}].map(({name,desc})=>/*#__PURE__*/React.createElement("div",{key:name,className:"card",style:{padding:'10px 14px',background:'#f0f4ff'}},/*#__PURE__*/React.createElement("div",{style:{display:'flex',alignItems:'center',gap:7,marginBottom:4}},/*#__PURE__*/React.createElement("span",{style:{fontSize:9,fontWeight:800,background:PAL.navyLight,color:'white',padding:'2px 6px',borderRadius:999}},"AI"),/*#__PURE__*/React.createElement("span",{style:{fontSize:12,fontWeight:700,color:PAL.navy}},name)),/*#__PURE__*/React.createElement("div",{style:{fontSize:11,color:PAL.muted,lineHeight:1.6}},desc)))
+      ),
+      /*#__PURE__*/React.createElement("div",{style:{marginTop:12,padding:'8px 12px',background:'#f3f4f6',borderRadius:7,fontSize:11,color:PAL.muted}},/*#__PURE__*/React.createElement("strong",null,"Accuracy claims:")," GPS top-1 accuracy (84.8%) is from an 80/20 held-out test on historical LoadMan records. RFID accuracy (100%) applies only to the 179 mapped containers. Classification accuracy for the AI Scanner has not been independently validated.")
+    ),
+    /*#__PURE__*/React.createElement("div",{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14,marginBottom:20}},
+      [{label:'For Students',icon:'\uD83C\uDF93',desc:'Understand where your campus waste goes. Explore collection records, learn about material composition, and see what sustainable action looks like at UIUC.',action:'Campus Map',page:'map',ws:'student'},{label:'For F&S Personnel',icon:'\u2699\uFE0F',desc:'Log collection events, track routes and containers, manage waste audits, and access operational analytics \u2014 all from one platform.',action:'Collection Log',page:'collection',ws:'fs'},{label:'For Researchers',icon:'\uD83D\uDD2C',desc:'Analyze historical LoadMan records, explore attribution model performance, review data pipeline quality gates, and query the dataset with Ask Nexus.',action:'Waste Explorer',page:'overview',ws:'fs'}].map(({label,icon,desc,action,page,ws})=>/*#__PURE__*/React.createElement("div",{key:label,className:"card",style:{padding:18,background:'white'}},/*#__PURE__*/React.createElement("div",{style:{fontSize:24,marginBottom:8}},icon),/*#__PURE__*/React.createElement("div",{style:{fontSize:13,fontWeight:700,color:PAL.navy,marginBottom:6}},label),/*#__PURE__*/React.createElement("div",{style:{fontSize:12,color:PAL.muted,lineHeight:1.65,marginBottom:14}},desc),/*#__PURE__*/React.createElement("button",{className:"btn btn-primary btn-sm",onClick:()=>{setWorkspace(ws);setActive(page);}},action+" \u2192")))
+    ),
+    /*#__PURE__*/React.createElement("div",{className:"card",style:{padding:16,marginBottom:8,background:'#f8f5ee',border:`1px solid ${PAL.border}`}},
+      /*#__PURE__*/React.createElement("div",{style:{fontSize:12,fontWeight:700,color:PAL.navy,marginBottom:10}},"The Waste Intelligence Chain"),
+      /*#__PURE__*/React.createElement("div",{style:{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}},
+        ['Collection quantity','Source attribution','Waste composition','Actionable insights'].map((step,i,arr)=>/*#__PURE__*/React.createElement(React.Fragment,{key:step},/*#__PURE__*/React.createElement("div",{style:{background:'white',borderRadius:8,padding:'7px 12px',fontSize:12,fontWeight:600,color:PAL.navy,border:`1px solid ${PAL.border}`}},step),i<arr.length-1&&/*#__PURE__*/React.createElement("span",{style:{color:PAL.amber,fontWeight:800,fontSize:16}},"\u2192")))
+      ),
+      /*#__PURE__*/React.createElement("div",{style:{marginTop:10,fontSize:11,color:PAL.muted}},"Waste Audits complement collection records by revealing material composition \u2014 enabling the transition from quantity data to quality insights.")
+    )
+  );
 }
 
 // ─── APP ROOT ─────────────────────────────────────────────────────────────────
 function App() {
-  const [active, setPage] = useState('map');
+  const [active, setPage] = useState('home');
   const [building, setBuilding] = useState(null);
+  const [workspace, setWorkspace] = useState('student');
   function setActive(page) {
     setBuilding(null);
     setPage(page);
@@ -7271,23 +7203,14 @@ function App() {
   }
   const [collapsed, setCollapsed] = useState(false);
   const PAGES = {
-    map: /*#__PURE__*/React.createElement(CampusMap, {
-      setActive: setActive,
-      onOpenBuilding: openBuilding
-    }),
-    overview: /*#__PURE__*/React.createElement(Overview, {
-      setActive: setActive
-    }),
-    attribution: /*#__PURE__*/React.createElement(AttributionEngineUI, {
-      setActive: setActive
-    }),
+    home: /*#__PURE__*/React.createElement(NexusHome, {setActive, setWorkspace}),
+    map: /*#__PURE__*/React.createElement(CampusMap, {setActive, onOpenBuilding: openBuilding}),
+    overview: /*#__PURE__*/React.createElement(Overview, {setActive}),
+    attribution: /*#__PURE__*/React.createElement(AttributionEngineUI, {setActive}),
     pipeline: /*#__PURE__*/React.createElement(DataPipeline, null),
     nexus: /*#__PURE__*/React.createElement(AskNexus, null),
     collection: /*#__PURE__*/React.createElement(CollectionLog, null),
-    buildings: /*#__PURE__*/React.createElement(BuildingDashboard, {
-      key: building,
-      initialBuilding: building
-    }),
+    buildings: /*#__PURE__*/React.createElement(BuildingDashboard, {key: building, initialBuilding: building}),
     audits: /*#__PURE__*/React.createElement(WasteAudits, null),
     insights: /*#__PURE__*/React.createElement(InsightsEngine, null),
     interventions: /*#__PURE__*/React.createElement(Interventions, null),
@@ -7295,21 +7218,12 @@ function App() {
     settings: /*#__PURE__*/React.createElement(Settings, null),
     scanner: /*#__PURE__*/React.createElement(AIScannerModule, null)
   };
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      minHeight: '100vh'
-    }
-  }, /*#__PURE__*/React.createElement(DemoBanner, null), /*#__PURE__*/React.createElement("div", {
-    className: "app-layout"
-  }, /*#__PURE__*/React.createElement(Sidebar, {
-    active: active,
-    setActive: setActive,
-    collapsed: collapsed,
-    setCollapsed: setCollapsed
-  }), /*#__PURE__*/React.createElement("main", {
-    className: "app-main"
-  }, PAGES[active] || null)));
+  return /*#__PURE__*/React.createElement("div", {style:{display:'flex',flexDirection:'column',minHeight:'100vh'}},
+    /*#__PURE__*/React.createElement(DemoBanner, null),
+    /*#__PURE__*/React.createElement("div", {className:"app-layout"},
+      /*#__PURE__*/React.createElement(Sidebar, {active,setActive,workspace,setWorkspace,collapsed,setCollapsed}),
+      /*#__PURE__*/React.createElement("main", {className:"app-main"}, PAGES[active]||null)
+    )
+  );
 }
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
