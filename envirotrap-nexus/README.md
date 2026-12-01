@@ -1,3 +1,5 @@
+> **Quick review for recruiters:** This is a team sustainability software project and prototype. The public demo shows waste-data analysis, an interactive interface, and a tiered attribution approach (RFID lookup, GPS proximity, or abstain when evidence is insufficient). The detailed write-up below explains the model, dataset limits, and demo/verified-data labels. The team also explored an AI image-classification scanner; avoid treating a prototype or demo as a deployed UIUC operational system.
+
 # EnviroTrap Nexus
 
 **From collection to characterization to action.**
