@@ -1,10 +1,13 @@
 # EnviroTrap Nexus
 
-**UIUC Waste Intelligence Platform — from collection to characterization to action.**
+**Sustainability intelligence prototype | UIUC | Team project**
 
-A sustainability technology initiative focused on institutional waste measurement, analytics, contamination research, and data-driven waste-management improvements. Built for the IBM AI for Good Challenge: a three-tier attribution engine (RFID lookup, GPS nearest-centroid model, and an AI fallback) closes the gap on UIUC LoadMan pickup records that lost their building attribution after the truck RFID readers degraded to 0% detection in 2022.
+EnviroTrap Nexus explores how campus waste information can be organized and analyzed to support better operational decisions. The public interface documents a three-tier attribution approach: verified RFID lookup, GPS nearest-centroid inference, and explicit **abstention** when there is not enough evidence. Research findings and simulated demo data are labeled separately.
 
-- 🔗 **Live demo:** [tjppppppppp.github.io/projects/envirotrap-nexus](https://tjppppppppp.github.io/projects/envirotrap-nexus/)
-- 📂 **Source:** this repo — [`envirotrap-nexus/`](../envirotrap-nexus)
+- **Technologies and concepts:** Interactive web interface, data analysis, geospatial matching, provenance and data quality. The broader team also explored AI-based waste image classification.
+- **My experience to discuss in interviews:** AI scanner integration, API and frontend integration, and testing. Separate this work from the waste-attribution features described in the public demo.
+- **Project status:** Prototype / research demonstration; not presented as a deployed UIUC operations service.
+- **[Live demonstration](https://tjppppppppp.github.io/projects/envirotrap-nexus/)**
+- **[Source and technical documentation](../envirotrap-nexus/README.md)**
 
-[← back to all projects](../README.md)
+[Back to portfolio](../README.md)
