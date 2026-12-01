@@ -25,8 +25,8 @@ This folder contains the complete PortfolioIQ pnpm workspace. The repository roo
 contains a separate project, Orvyn. Do not mix their dependencies or API servers.
 
 ```sh
-git clone https://github.com/tjppppppppp/replit-projects.git
-cd replit-projects/portfolio-iq
+git clone https://github.com/fridaviquez-cpu/projects.git
+cd projects/portfolio-iq
 corepack enable
 pnpm install --frozen-lockfile
 pnpm run typecheck
