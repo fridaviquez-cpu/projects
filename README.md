@@ -1,25 +1,46 @@
-# Projects
+# Frida Viquez | Software Engineering Portfolio
 
-## C++ Algorithms & Data Structures
+Computer Science & Innovation, Leadership, and Engineering Entrepreneurship (iLEE) student at the University of Illinois Urbana-Champaign. Expected graduation: **December 2027**.
 
-Explore the [C++ Algorithms & Data Structures portfolio](cpp-portfolio/README.md): interactive games, arrays, linked structures, trees, hashing, graph search, and multithreaded sorting. Each entry is titled by its implementation rather than an assignment number.
+I build software that makes complex information more usable—from AI-assisted sustainability tools to full-stack web applications and C++ data structures. This repository brings my projects and their documentation together.
 
-Apps I've built — most on Replit, a couple elsewhere. Click into any project
-below for what it does and a link to the live demo.
+**Explore the projects below or open a live demo.** Some demos are prototypes, and external services may require setup or may not be available at all times.
 
-| Project | What it is | Live demo |
-| --- | --- | --- |
-| [Orvyn](projects/orvyn.md) | Career strategy workspace — resume tailoring, interview coaching, Career DNA | [Launch →](https://orvyn-guest-access.replit.app/) |
-| [PortfolioIQ](projects/portfolio-iq.md) | CSV-based investment portfolio importer and tracker | [Launch →](https://portfolio-iq-1.replit.app) |
-| [Vacancy](projects/vacancy.md) | Desk-finder and focus companion for a campus library — built for TE 230 | [Launch →](https://vacancy-interactive-desk-experience.replit.app/) |
-| [Tau Tactics](projects/tau-tactics.md) | Focus and study companion app | [Launch →](https://focus-tactics.replit.app) |
-| [BECE Bridge](projects/bece-bridge.md) | Course-grounded study support for UIUC ECE students | [Launch →](https://guest-persistence-hub.replit.app/) |
-| [EnviroWaste](projects/envirowaste.md) | Waste and environmental impact tracker | [Launch →](https://envirowaste.foundable.app/) |
-| [StrideLab](projects/stridelab.md) | Running log, progress charts, workout planner, and AI training journal | [Launch →](https://stride-lab.replit.app/) |
-| [EnviroTrap Nexus](projects/envirotrap-nexus.md) | UIUC waste intelligence platform | [Launch →](https://tjppppppppp.github.io/projects/envirotrap-nexus/) |
-| [Life OS Prime](projects/life-os-prime.md) | Personal performance dashboard — not a Replit app | [Launch →](https://tjppppppppp.github.io/projects/life-os-prime/) |
+## Featured projects
+
+| Project | Focus | Code | Demo |
+| --- | --- | --- | --- |
+| **EnviroTrap Nexus** | Sustainability analytics, waste-data attribution, interactive interface | [Source & technical notes](envirotrap-nexus/README.md) | [Open demo](https://tjppppppppp.github.io/projects/envirotrap-nexus/) |
+| **C++ Job Scheduler** | Heap-backed priority queue, scheduling simulation, C++17 | [Standalone repository](https://github.com/fridaviquez-cpu/cpp-job-scheduler) | [Run locally](https://github.com/fridaviquez-cpu/cpp-job-scheduler#how-to-run) |
+| **PortfolioIQ** | Portfolio tracking, data imports, full-stack app development | [Source & setup](portfolio-iq/README.md) | [Open demo](https://portfolio-iq-1.replit.app) |
+| **Orvyn** | Career development workspace, resume tools, API-backed application | [Project overview](projects/orvyn.md) | [Open demo](https://orvyn-guest-access.replit.app/) |
+
+## Additional work
+
+- [C++ Algorithms & Data Structures](cpp-portfolio/README.md): stacks, queues, recursion, trees, hashing, graph algorithms, and parallel merge sort.
+- [BECE Bridge](projects/bece-bridge.md): educational support experience.
+- [Vacancy](projects/vacancy.md): interactive campus desk-finder concept.
+- [EnviroWaste](projects/envirowaste.md): environmental impact tracking.
+- [More application demos and project notes](projects/).
+
+## Skills demonstrated
+
+**Languages:** Python, C++, Java, SQL, JavaScript.  
+**Engineering practices:** REST API integration, debugging, testing, data modeling, collaboration, and prototyping.  
+**Interests:** AI applications, software engineering, data analytics, and technology that improves everyday workflows.
+
+## How to review this portfolio
+
+1. Start with a featured project's **source and README** to see the problem and approach.
+2. Visit its **demo** where available.
+3. Review the project's setup instructions if you want to run code locally.
+
+**Project status and attribution:** This portfolio includes coursework, collaborative projects, prototypes, and independent builds. A demo or proposed feature is not necessarily a production deployment. Where collaborators were involved, shared work is described as a team effort.
 
 ---
+
+<details>
+<summary><strong>Developer setup and implementation notes (expand)</strong></summary>
 
 ## Developer notes: Orvyn & PortfolioIQ (source in this repo)
 
@@ -41,7 +62,7 @@ interview practice, Career DNA self-reflection, and career insights.
 Clone the repository in your preferred editor:
 
 ```sh
-git clone https://github.com/tjppppppppp/projects.git
+git clone https://github.com/fridaviquez-cpu/projects.git
 cd projects
 corepack enable
 pnpm install --frozen-lockfile
@@ -135,3 +156,5 @@ then saved in the browser. Review generated content before using it.
 
 Career DNA is an informal, transparently scored self-reflection, not a clinical
 or official psychological assessment.
+
+</details>
